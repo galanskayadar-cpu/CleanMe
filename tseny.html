@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanMe — Цены</title>
+    <meta name="description" content="Цены на профессиональную чистку одежды, обуви, мебели и текстиля с доставкой по Москве">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-white: #FFFFFF;
+            --color-black: #000000;
+            --color-gray-50: #F9FAFB;
+            --color-gray-100: #F3F4F6;
+            --color-gray-200: #E5E7EB;
+            --color-gray-300: #D1D5DB;
+            --color-gray-400: #9CA3AF;
+            --color-gray-500: #6B7280;
+            --color-gray-600: #4B5563;
+            --color-gray-700: #374151;
+            --color-gray-800: #1F2937;
+            --color-gray-900: #111827;
+            --color-green-400: #34D399;
+            --color-green-500: #10B981;
+            --color-green-600: #059669;
+            --color-green-700: #047857;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-family);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-gray-600);
+            background-color: var(--color-white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-gray-100);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-black);
+            text-decoration: none;
+        }
+
+        .logo span { color: var(--color-green-500); }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-gray-600);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover, .nav a.active {
+            color: var(--color-black);
+        }
+
+        .header-phone {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-black);
+            text-decoration: none;
+        }
+
+        .header-cta {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: var(--color-green-500);
+            color: var(--color-white);
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .header-cta:hover { background: var(--color-green-600); }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .burger span {
+            width: 24px;
+            height: 2px;
+            background: var(--color-black);
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(180deg, var(--color-gray-50) 0%, var(--color-white) 100%);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--color-black);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--color-gray-500);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== PRICE CATEGORY NAV ===== */
+        .price-nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 40px 0;
+            position: sticky;
+            top: 72px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--color-gray-100);
+        }
+
+        .price-nav-btn {
+            padding: 10px 24px;
+            border: 1px solid var(--color-gray-200);
+            background: var(--color-white);
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .price-nav-btn:hover {
+            border-color: var(--color-green-500);
+            color: var(--color-green-600);
+        }
+
+        .price-nav-btn.active {
+            background: var(--color-green-500);
+            border-color: var(--color-green-500);
+            color: var(--color-white);
+        }
+
+        /* ===== PRICE SECTION ===== */
+        .price-section {
+            padding: 60px 0;
+            display: none;
+        }
+
+        .price-section.active { display: block; }
+
+        .price-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-black);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .price-section .section-desc {
+            font-size: 16px;
+            color: var(--color-gray-500);
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== PRICE TABLE ===== */
+        .price-table {
+            background: var(--color-white);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .price-table-header {
+            display: grid;
+            grid-template-columns: 1fr 140px 140px 140px;
+            padding: 16px 32px;
+            background: var(--color-gray-50);
+            border-bottom: 1px solid var(--color-gray-200);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .price-row {
+            display: grid;
+            grid-template-columns: 1fr 140px 140px 140px;
+            padding: 20px 32px;
+            border-bottom: 1px solid var(--color-gray-100);
+            align-items: center;
+            transition: background 0.15s;
+        }
+
+        .price-row:last-child { border-bottom: none; }
+
+        .price-row:hover { background: var(--color-gray-50); }
+
+        .price-row .item-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-black);
+        }
+
+        .price-row .item-desc {
+            font-size: 13px;
+            color: var(--color-gray-400);
+            margin-top: 2px;
+        }
+
+        .price-row .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-green-600);
+        }
+
+        .price-row .price-from {
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--color-gray-400);
+        }
+
+        .price-row .time {
+            font-size: 14px;
+            color: var(--color-gray-500);
+        }
+
+        .price-row .order-link {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-green-600);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .price-row .order-link:hover { color: var(--color-green-700); }
+
+        /* ===== PRICE NOTE ===== */
+        .price-note {
+            background: var(--color-gray-50);
+            border-radius: 12px;
+            padding: 24px 32px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .price-note svg {
+            width: 24px;
+            height: 24px;
+            color: var(--color-green-500);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .price-note p {
+            font-size: 14px;
+            color: var(--color-gray-600);
+            line-height: 1.7;
+        }
+
+        .price-note strong {
+            color: var(--color-black);
+        }
+
+        /* ===== POPULAR PRICES ===== */
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .popular-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .popular-card:hover {
+            border-color: var(--color-green-500);
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .popular-card .icon {
+            width: 56px;
+            height: 56px;
+            background: var(--color-gray-50);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .popular-card .icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--color-green-500);
+        }
+
+        .popular-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .popular-card .price-range {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-green-600);
+            margin-bottom: 12px;
+        }
+
+        .popular-card .price-range span {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--color-gray-400);
+        }
+
+        .popular-card p {
+            font-size: 14px;
+            color: var(--color-gray-500);
+            margin-bottom: 20px;
+        }
+
+        .popular-card .card-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: var(--color-black);
+            color: var(--color-white);
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .popular-card .card-btn:hover { background: var(--color-gray-800); }
+
+        /* ===== GUARANTEES ===== */
+        .guarantees {
+            padding: 80px 0;
+            background: var(--color-gray-50);
+        }
+
+        .guarantees h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-black);
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .guarantees-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .guarantee-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .guarantee-card svg {
+            width: 48px;
+            height: 48px;
+            color: var(--color-green-500);
+            margin-bottom: 16px;
+        }
+
+        .guarantee-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .guarantee-card p {
+            font-size: 14px;
+            color: var(--color-gray-500);
+        }
+
+        /* ===== CTA BANNER ===== */
+        .cta-banner {
+            padding: 80px 0;
+        }
+
+        .cta-inner {
+            background: var(--color-green-500);
+            border-radius: 24px;
+            padding: 64px 48px;
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .cta-inner h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cta-inner p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-inner .cta-btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--color-white);
+            color: var(--color-green-600);
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .cta-inner .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--color-black);
+            color: var(--color-white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand .logo {
+            color: var(--color-white);
+            font-size: 28px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--color-gray-400);
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .footer-social a:hover { background: var(--color-green-500); }
+
+        .footer-social svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--color-white);
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-white);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: var(--color-gray-400);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover { color: var(--color-green-400); }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: var(--color-gray-500);
+        }
+
+        /* ===== POPUP ===== */
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-overlay.active { display: flex; }
+
+        .popup {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 48px;
+            max-width: 480px;
+            width: 90%;
+            position: relative;
+            text-align: center;
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--color-gray-100);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .popup-close:hover { background: var(--color-gray-200); }
+
+        .popup h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .popup p {
+            font-size: 14px;
+            color: var(--color-gray-500);
+            margin-bottom: 24px;
+        }
+
+        .popup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .popup-form input {
+            padding: 14px 16px;
+            border: 1px solid var(--color-gray-200);
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .popup-form input:focus {
+            outline: none;
+            border-color: var(--color-green-500);
+        }
+
+        .popup-form button {
+            padding: 14px;
+            background: var(--color-green-500);
+            color: var(--color-white);
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .popup-form button:hover { background: var(--color-green-600); }
+
+        .popup-success { display: none; }
+        .popup-success.active { display: block; }
+
+        .popup-success svg {
+            width: 64px;
+            height: 64px;
+            color: var(--color-green-500);
+            margin-bottom: 16px;
+        }
+
+        .popup-success h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        /* ===== STICKY CTA ===== */
+        .sticky-cta {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 900;
+            display: none;
+        }
+
+        .sticky-cta a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--color-green-500);
+            color: var(--color-white);
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 100px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+            transition: background 0.2s;
+        }
+
+        .sticky-cta a:hover { background: var(--color-green-600); }
+
+        /* ===== CHAT WIDGET ===== */
+        .chat-widget {
+            position: fixed;
+            bottom: 96px;
+            right: 24px;
+            z-index: 1500;
+        }
+
+        .chat-toggle {
+            width: 56px;
+            height: 56px;
+            background: var(--color-green-500);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .chat-toggle:hover { transform: scale(1.05); }
+
+        .chat-toggle svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--color-white);
+        }
+
+        .chat-toggle.nock {
+            animation: knock 0.5s ease;
+        }
+
+        @keyframes knock {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .chat-unread {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 20px;
+            height: 20px;
+            background: #EF4444;
+            border-radius: 50%;
+            border: 2px solid var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--color-white);
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 72px;
+            right: 0;
+            width: 380px;
+            height: 520px;
+            background: var(--color-white);
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-window.active { display: flex; }
+
+        .chat-header {
+            padding: 16px 20px;
+            background: var(--color-green-500);
+            color: var(--color-white);
+        }
+
+        .chat-header h4 { font-size: 16px; font-weight: 600; }
+        .chat-header p { font-size: 12px; opacity: 0.9; }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-message { display: flex; flex-direction: column; }
+        .chat-message.user { align-items: flex-end; }
+        .chat-message.bot { align-items: flex-start; }
+
+        .chat-bubble {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .chat-message.user .chat-bubble {
+            background: var(--color-green-500);
+            color: var(--color-white);
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.bot .chat-bubble {
+            background: var(--color-gray-100);
+            color: var(--color-gray-800);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-time { font-size: 11px; color: var(--color-gray-400); margin-top: 4px; }
+
+        .chat-quick-replies { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+        .chat-quick-btn {
+            padding: 8px 16px;
+            background: var(--color-white);
+            border: 1px solid var(--color-green-500);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-green-600);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .chat-quick-btn:hover {
+            background: var(--color-green-500);
+            color: var(--color-white);
+        }
+
+        .chat-input-area {
+            padding: 12px 16px;
+            border-top: 1px solid var(--color-gray-100);
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input-area.chat-input-hidden { display: none; }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--color-gray-200);
+            border-radius: 100px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .chat-input-area input:focus { outline: none; border-color: var(--color-green-500); }
+
+        .chat-input-area button {
+            width: 40px;
+            height: 40px;
+            background: var(--color-green-500);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .chat-input-area button:hover { background: var(--color-green-600); }
+
+        .chat-input-area button svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--color-white);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .popular-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .burger { display: flex; }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 16px; }
+
+            .price-nav { padding: 24px 16px; gap: 6px; top: 72px; }
+            .price-nav-btn { padding: 8px 16px; font-size: 13px; }
+
+            .price-section { padding: 40px 0; }
+            .price-section h2 { font-size: 24px; margin-bottom: 8px; }
+            .price-section .section-desc { font-size: 14px; margin-bottom: 24px; }
+
+            .price-table-header { display: none; }
+
+            .price-row {
+                grid-template-columns: 1fr auto;
+                gap: 8px;
+                padding: 16px 20px;
+            }
+
+            .price-row .time { display: none; }
+            .price-row .order-link { display: none; }
+
+            .price-row .item-name::after {
+                content: attr(data-price);
+                display: block;
+                font-size: 16px;
+                font-weight: 700;
+                color: var(--color-green-600);
+                margin-top: 4px;
+            }
+
+            .popular-grid { grid-template-columns: 1fr; gap: 16px; }
+            .guarantees-grid { grid-template-columns: 1fr; gap: 16px; }
+            .cta-inner { padding: 48px 24px; }
+            .cta-inner h2 { font-size: 28px; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+
+            .chat-window {
+                width: 100%;
+                height: 100%;
+                border-radius: 0;
+                position: fixed;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                right: 0;
+            }
+
+            .popup { padding: 32px 24px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Clean<span>Me</span></a>
+            <nav class="nav">
+                <a href="uslugi.html">Услуги</a>
+                <a href="tseny.html" class="active">Цены</a>
+                <a href="kak-rabotaet.html">Как работает</a>
+                <a href="o-nas.html">О нас</a>
+                <a href="kontakty.html">Контакты</a>
+            </nav>
+            <a href="tel:+74951234567" class="header-phone">+7 (495) 123-45-67</a>
+            <a href="lichnyy-kabinet.html" class="header-cta">Личный кабинет</a>
+            <div class="burger" onclick="this.classList.toggle('active')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>Честные цены без сюрпризов</h1>
+            <p>Стоимость фиксируется при оформлении заказа. Никаких доплат после чистки.</p>
+        </div>
+    </section>
+
+    <!-- PRICE NAV -->
+    <div class="container">
+        <div class="price-nav">
+            <button class="price-nav-btn active" onclick="switchPrice('clothes')">Одежда</button>
+            <button class="price-nav-btn" onclick="switchPrice('shoes')">Обувь</button>
+            <button class="price-nav-btn" onclick="switchPrice('furniture')">Мебель</button>
+            <button class="price-nav-btn" onclick="switchPrice('textile')">Текстиль</button>
+            <button class="price-nav-btn" onclick="switchPrice('accessories')">Аксессуары</button>
+        </div>
+    </div>
+
+    <!-- ОДЕЖДА -->
+    <section class="price-section active" id="clothes">
+        <div class="container">
+            <h2>Чистка одежды</h2>
+            <p class="section-desc">Профессиональная чистка любых тканей — от хлопка до кашемира</p>
+
+            <div class="popular-grid">
+                <div class="popular-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                    </div>
+                    <h3>Куртка / пальто</h3>
+                    <div class="price-range">1 800 – 4 500 ₽</div>
+                    <p>Зимние, демисезонные, кожаные</p>
+                    <a href="uslugi.html" class="card-btn">Подробнее</a>
+                </div>
+                <div class="popular-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <h3>Платье / костюм</h3>
+                    <div class="price-range">1 200 – 3 500 ₽</div>
+                    <p>Вечерние, деловые, повседневные</p>
+                    <a href="uslugi.html" class="card-btn">Подробнее</a>
+                </div>
+                <div class="popular-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <h3>Пуховик</h3>
+                    <div class="price-range">2 200 – 5 000 ₽</div>
+                    <p>С сохранением пуха и формы</p>
+                    <a href="uslugi.html" class="card-btn">Подробнее</a>
+                </div>
+            </div>
+
+            <div class="price-table">
+                <div class="price-table-header">
+                    <span>Наименование</span>
+                    <span>Экспресс</span>
+                    <span>Стандарт</span>
+                    <span>Срок</span>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Рубашка / блуза</div>
+                        <div class="item-desc">Хлопок, шёлк, синтетика</div>
+                    </div>
+                    <div class="price">650 ₽</div>
+                    <div class="price">450 ₽</div>
+                    <div class="time">1–2 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Костюм / пиджак</div>
+                        <div class="item-desc">Шерсть, смесовые ткани</div>
+                    </div>
+                    <div class="price">1 400 ₽</div>
+                    <div class="price">950 ₽</div>
+                    <div class="time">2–3 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Платье</div>
+                        <div class="item-desc">Любая сложность</div>
+                    </div>
+                    <div class="price">1 800 ₽</div>
+                    <div class="price">1 200 ₽</div>
+                    <div class="time">2–3 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Куртка демисезонная</div>
+                        <div class="item-desc">Ткань, кожа, замша</div>
+                    </div>
+                    <div class="price">2 400 ₽</div>
+                    <div class="price">1 800 ₽</div>
+                    <div class="time">2–4 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Пальто</div>
+                        <div class="item-desc">Шерсть, кашемир</div>
+                    </div>
+                    <div class="price">3 200 ₽</div>
+                    <div class="price">2 450 ₽</div>
+                    <div class="time">3–5 дней</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Пуховик</div>
+                        <div class="item-desc">С утеплителем из пуха</div>
+                    </div>
+                    <div class="price">3 500 ₽</div>
+                    <div class="price">2 200 ₽</div>
+                    <div class="time">3–5 дней</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Шуба / манто</div>
+                        <div class="item-desc">Натуральный мех</div>
+                    </div>
+                    <div class="price">—</div>
+                    <div class="price">4 500 ₽</div>
+                    <div class="time">5–7 дней</div>
+                </div>
+            </div>
+
+            <div class="price-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <p><strong>Экспресс</strong> — готово за 3–4 часа. Подходит для рубашек, блуз, костюмов. <strong>Стандарт</strong> — щадящая чистка 2–5 дней. Для деликатных тканей, сложных пятен и изделий с отделкой.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОБУВЬ -->
+    <section class="price-section" id="shoes">
+        <div class="container">
+            <h2>Чистка обуви</h2>
+            <p class="section-desc">Восстановление цвета, формы и свежести любой обуви</p>
+
+            <div class="popular-grid">
+                <div class="popular-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18h20v-2c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v2z"/><path d="M4 14l1.5-6c.2-.8.9-1.4 1.8-1.4h9.4c.9 0 1.6.6 1.8 1.4L18 14"/></svg>
+                    </div>
+                    <h3>Кроссовки</h3>
+                    <div class="price-range">900 – 1 800 ₽</div>
+                    <p>Спортивные, городские, кожаные</p>
+                    <a href="uslugi.html" class="card-btn">Подробнее</a>
+                </div>
+                <div class="popular-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Туфли / сапоги</h3>
+                    <div class="price-range">1 200 – 2 500 ₽</div>
+                    <p>Кожа, замша, нубук</p>
+                    <a href="uslugi.html" class="card-btn">Подробнее</a>
+                </div>
+                <div class="popular-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+                    </div>
+                    <h3>Детская обувь</h3>
+                    <div class="price-range">700 – 1 400 ₽</div>
+                    <p>Гипоаллергенные составы</p>
+                    <a href="uslugi.html" class="card-btn">Подробнее</a>
+                </div>
+            </div>
+
+            <div class="price-table">
+                <div class="price-table-header">
+                    <span>Наименование</span>
+                    <span>Экспресс</span>
+                    <span>Стандарт</span>
+                    <span>Срок</span>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Кроссовки / кеды</div>
+                        <div class="item-desc">Ткань, сетка, кожа</div>
+                    </div>
+                    <div class="price">1 200 ₽</div>
+                    <div class="price">900 ₽</div>
+                    <div class="time">1–2 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Туфли</div>
+                        <div class="item-desc">Кожа, лак</div>
+                    </div>
+                    <div class="price">1 500 ₽</div>
+                    <div class="price">1 200 ₽</div>
+                    <div class="time">1–2 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Сапоги / ботинки</div>
+                        <div class="item-desc">Кожа, замша, нубук</div>
+                    </div>
+                    <div class="price">2 000 ₽</div>
+                    <div class="price">1 500 ₽</div>
+                    <div class="time">2–3 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Валенки / угги</div>
+                        <div class="item-desc">Шерсть, мех</div>
+                    </div>
+                    <div class="price">2 500 ₽</div>
+                    <div class="price">1 800 ₽</div>
+                    <div class="time">2–4 дня</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- МЕБЕЛЬ -->
+    <section class="price-section" id="furniture">
+        <div class="container">
+            <h2>Чистка мебели</h2>
+            <p class="section-desc">Выезд на дом. Чистим диваны, кресла, матрасы и стулья</p>
+
+            <div class="popular-grid">
+                <div class="popular-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 9V6c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v3"/><path d="M2 11v5c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2v-5H2z"/><path d="M4 18v2"/><path d="M20 18v2"/></svg>
+                    </div>
+                    <h3>Диван</h3>
+                    <div class="price-range">3 000 – 6 000 ₽</div>
+                    <p>Прямой, угловой, раскладной</p>
+                    <a href="uslugi.html" class="card-btn">Подробнее</a>
+                </div>
+                <div class="popular-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11a7 7 0 0 1 14 0v4a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-4z"/><path d="M7 15v3"/><path d="M17 15v3"/></svg>
+                    </div>
+                    <h3>Кресло</h3>
+                    <div class="price-range">1 800 – 3 500 ₽</div>
+                    <p>Офисные, мягкие, вращающиеся</p>
+                    <a href="uslugi.html" class="card-btn">Подробнее</a>
+                </div>
+                <div class="popular-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20"/></svg>
+                    </div>
+                    <h3>Матрас</h3>
+                    <div class="price-range">2 500 – 5 000 ₽</div>
+                    <p>Односпальные, двуспальные, детские</p>
+                    <a href="uslugi.html" class="card-btn">Подробнее</a>
+                </div>
+            </div>
+
+            <div class="price-table">
+                <div class="price-table-header">
+                    <span>Наименование</span>
+                    <span>Сухая</span>
+                    <span>Влажная</span>
+                    <span>Срок</span>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Диван прямой (2-местный)</div>
+                        <div class="item-desc">Ткань, велюр</div>
+                    </div>
+                    <div class="price">3 000 ₽</div>
+                    <div class="price">4 500 ₽</div>
+                    <div class="time">2–3 часа</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Диван угловой</div>
+                        <div class="item-desc">Любая ткань</div>
+                    </div>
+                    <div class="price">4 500 ₽</div>
+                    <div class="price">6 000 ₽</div>
+                    <div class="time">3–4 часа</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Кресло</div>
+                        <div class="item-desc">Любое</div>
+                    </div>
+                    <div class="price">1 800 ₽</div>
+                    <div class="price">2 500 ₽</div>
+                    <div class="time">1–2 часа</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Матрас односпальный</div>
+                        <div class="item-desc">90×200 см</div>
+                    </div>
+                    <div class="price">2 500 ₽</div>
+                    <div class="price">3 500 ₽</div>
+                    <div class="time">2–3 часа</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Матрас двуспальный</div>
+                        <div class="item-desc">160×200, 180×200 см</div>
+                    </div>
+                    <div class="price">3 500 ₽</div>
+                    <div class="price">5 000 ₽</div>
+                    <div class="time">3–4 часа</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Стул / табурет</div>
+                        <div class="item-desc">С мягкой обивкой</div>
+                    </div>
+                    <div class="price">600 ₽</div>
+                    <div class="price">900 ₽</div>
+                    <div class="time">30–60 мин</div>
+                </div>
+            </div>
+
+            <div class="price-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                <p><strong>Сухая чистка</strong> — экстракционная, без промывания. Быстро, 2–3 часа. <strong>Влажная чистка</strong> — глубокое промывание с удалением стойких пятен. Мебель высыхает за 6–8 часов.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ТЕКСТИЛЬ -->
+    <section class="price-section" id="textile">
+        <div class="container">
+            <h2>Чистка текстиля</h2>
+            <p class="section-desc">Шторы, ковры, одеяла и постельное бельё</p>
+
+            <div class="price-table">
+                <div class="price-table-header">
+                    <span>Наименование</span>
+                    <span>Экспресс</span>
+                    <span>Стандарт</span>
+                    <span>Срок</span>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Шторы (за панель)</div>
+                        <div class="item-desc">Тюль, портьера, жалюзи</div>
+                    </div>
+                    <div class="price">800 ₽</div>
+                    <div class="price">500 ₽</div>
+                    <div class="time">1–2 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Ковёр (до 2 м²)</div>
+                        <div class="item-desc">Синтетика, шерсть</div>
+                    </div>
+                    <div class="price">1 800 ₽</div>
+                    <div class="price">1 200 ₽</div>
+                    <div class="time">2–3 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Ковёр (от 2 м²)</div>
+                        <div class="item-desc">Большой размер</div>
+                    </div>
+                    <div class="price">от 2 500 ₽</div>
+                    <div class="price">от 1 800 ₽</div>
+                    <div class="time">3–5 дней</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Одеяло / покрывало</div>
+                        <div class="item-desc">Любое</div>
+                    </div>
+                    <div class="price">1 500 ₽</div>
+                    <div class="price">900 ₽</div>
+                    <div class="time">1–2 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Постельное бельё (набор)</div>
+                        <div class="item-desc">Простыня, наволочки, пододеяльник</div>
+                    </div>
+                    <div class="price">800 ₽</div>
+                    <div class="price">500 ₽</div>
+                    <div class="time">1 день</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Подушки (за шт.)</div>
+                        <div class="item-desc">Любые</div>
+                    </div>
+                    <div class="price">400 ₽</div>
+                    <div class="price">250 ₽</div>
+                    <div class="time">1–2 дня</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- АКСЕССУАРЫ -->
+    <section class="price-section" id="accessories">
+        <div class="container">
+            <h2>Чистка аксессуаров</h2>
+            <p class="section-desc">Сумки, ремни, головные уборы и другие аксессуары</p>
+
+            <div class="price-table">
+                <div class="price-table-header">
+                    <span>Наименование</span>
+                    <span>Экспресс</span>
+                    <span>Стандарт</span>
+                    <span>Срок</span>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Сумка кожаная</div>
+                        <div class="item-desc">Любой размер</div>
+                    </div>
+                    <div class="price">1 800 ₽</div>
+                    <div class="price">1 200 ₽</div>
+                    <div class="time">2–3 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Сумка тканевая</div>
+                        <div class="item-desc">Шопперы, рюкзаки</div>
+                    </div>
+                    <div class="price">900 ₽</div>
+                    <div class="price">600 ₽</div>
+                    <div class="time">1–2 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Ремень</div>
+                        <div class="item-desc">Кожа, замша</div>
+                    </div>
+                    <div class="price">500 ₽</div>
+                    <div class="price">350 ₽</div>
+                    <div class="time">1 день</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Шапка / берет</div>
+                        <div class="item-desc">Вязаные, фетровые</div>
+                    </div>
+                    <div class="price">600 ₽</div>
+                    <div class="price">400 ₽</div>
+                    <div class="time">1–2 дня</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Галстук / шарф</div>
+                        <div class="item-desc">Любой</div>
+                    </div>
+                    <div class="price">400 ₽</div>
+                    <div class="price">250 ₽</div>
+                    <div class="time">1 день</div>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <div class="item-name">Перчатки / варежки</div>
+                        <div class="item-desc">Кожа, ткань</div>
+                    </div>
+                    <div class="price">350 ₽</div>
+                    <div class="price">200 ₽</div>
+                    <div class="time">1 день</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GUARANTEES -->
+    <section class="guarantees">
+        <div class="container">
+            <h2>Наши гарантии</h2>
+            <div class="guarantees-grid">
+                <div class="guarantee-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    <h3>Гарантия результата</h3>
+                    <p>Если результат вас не устроит — бесплатная перечистка или возврат денег</p>
+                </div>
+                <div class="guarantee-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    <h3>Точно в срок</h3>
+                    <p>97% заказов готовы вовремя. Если опоздаем — скидка 20% на следующий заказ</p>
+                </div>
+                <div class="guarantee-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg>
+                    <h3>Без скрытых доплат</h3>
+                    <p>Цена фиксируется при заказе. Никаких «а вот за это ещё 500»</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-inner">
+                <h2>Не нашли свою вещь?</h2>
+                <p>Позвоните нам — рассчитаем стоимость за 2 минуты по телефону</p>
+                <a href="tel:+74951234567" class="cta-btn">+7 (495) 123-45-67</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Clean<span>Me</span></a>
+                    <p>Профессиональная химчистка с доставкой по Москве. Забираем, чистим, доставляем.</p>
+                    <div class="footer-social">
+                        <a href="tel:+74951234567" aria-label="Телефон">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </a>
+                        <a href="mailto:info@cleanme.ru" aria-label="Почта">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Макс">
+                            <svg viewBox="0 0 35 35"><path d="M16.8395 0.0245314C6.44653 0.567588 -0.413947 8.71853 0.0194105 18.9969C0.208722 23.4958 2.01737 27.367 2.44575 31.6368C2.55545 32.7428 2.23653 34.108 3.51196 34.5913C5.08142 35.1841 7.48786 34.1877 8.80309 33.276C9.25149 32.9721 9.67998 32.6183 10.0089 32.1799C11.369 33.0817 12.6593 33.9536 14.2786 34.3422C21.4082 36.0511 29.2203 32.14 32.6929 25.8574C39.2197 14.0546 30.3961 -0.682958 16.8395 0.0245314ZM12.8039 24.6567C12.2409 25.0952 11.6978 25.693 11.0751 26.0367C10.1733 26.5201 9.89418 26.0168 9.55547 25.2197C8.48926 22.6838 8.35966 18.3642 8.98245 15.7086C9.81954 12.0965 12.6145 8.91779 16.4559 8.57909C20.342 8.2353 23.9491 10.2083 25.5782 13.7706C29.1855 21.6973 19.9534 29.5243 12.8039 24.6617V24.6567Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Услуги</h4>
+                    <a href="uslugi.html">Одежда</a>
+                    <a href="uslugi.html">Обувь</a>
+                    <a href="uslugi.html">Мебель</a>
+                    <a href="uslugi.html">Текстиль</a>
+                    <a href="uslugi.html">Аксессуары</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Компания</h4>
+                    <a href="o-nas.html">О нас</a>
+                    <a href="kak-rabotaet.html">Как работает</a>
+                    <a href="tseny.html">Цены</a>
+                    <a href="kontakty.html">Контакты</a>
+                    <a href="lichnyy-kabinet.html">Личный кабинет</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                    <a href="#">ул. Арбат, д. 24, стр. 1</a>
+                    <a href="#">Ежедневно 9:00–20:00</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CleanMe. Все права защищены.</p>
+                <p>Не является публичной офертой</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- POPUP -->
+    <div class="popup-overlay" id="popup" onclick="if(event.target===this)closePopup()">
+        <div class="popup">
+            <button class="popup-close" onclick="closePopup()">✕</button>
+            <div id="popup-form">
+                <h2>Заказать звонок</h2>
+                <p>Оставьте номер — перезвоним за 5 минут</p>
+                <div class="popup-form">
+                    <input type="text" placeholder="Ваше имя">
+                    <input type="tel" placeholder="+7 (___) ___-__-__">
+                    <button onclick="showSuccess()">Перезвоните мне</button>
+                </div>
+            </div>
+            <div class="popup-success" id="popup-success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <h3>Спасибо!</h3>
+                <p>Перезвоним в ближайшее время</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- STICKY CTA -->
+    <div class="sticky-cta">
+        <a href="#" onclick="openPopup(); return false;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Заказать звонок
+        </a>
+    </div>
+
+    <!-- CHAT WIDGET -->
+    <div class="chat-widget">
+        <button class="chat-toggle" id="chat-toggle" onclick="toggleChat()">
+            <svg class="chat-icon-open" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg class="chat-icon-close" viewBox="0 0 24 24" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span class="chat-unread">1</span>
+        </button>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <h4>Чат с менеджером</h4>
+                <p>Онлайн</p>
+            </div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Введите сообщение..." onkeypress="if(event.key==='Enter')sendMessage()">
+                <button onclick="sendMessage()">
+                    <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Price tabs
+        function switchPrice(tab) {
+            document.querySelectorAll('.price-section').forEach(function(s) { s.classList.remove('active'); });
+            document.querySelectorAll('.price-nav-btn').forEach(function(b) { b.classList.remove('active'); });
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Popup
+        function openPopup() {
+            document.getElementById('popup').classList.add('active');
+            document.getElementById('popup-form').style.display = 'block';
+            document.getElementById('popup-success').classList.remove('active');
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('active');
+        }
+
+        function showSuccess() {
+            document.getElementById('popup-form').style.display = 'none';
+            document.getElementById('popup-success').classList.add('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closePopup();
+        });
+
+        // Sticky CTA
+        window.addEventListener('scroll', function() {
+            var stickyCta = document.querySelector('.sticky-cta');
+            if (window.scrollY > 600) {
+                stickyCta.style.display = 'block';
+            } else {
+                stickyCta.style.display = 'none';
+            }
+        });
+
+        // Chat Widget
+        let chatOpen = false;
+        let botStep = 0;
+        let userOrder = { category: '', item: '', delivery: '', address: '', phone: '' };
+
+        const prices = {
+            'Куртка / пальто': 'от 3 500 ₽',
+            'Платье / костюм': 'от 4 200 ₽',
+            'Пуховик': 'от 4 500 ₽',
+            'Детская одежда': 'от 2 000 ₽',
+            'Кроссовки': 'от 2 800 ₽',
+            'Туфли / сапоги': 'от 3 000 ₽',
+            'Ботинки': 'от 2 500 ₽',
+            'Диван': 'от 6 500 ₽',
+            'Кресло': 'от 4 500 ₽',
+            'Матрас': 'от 5 500 ₽',
+            'Шторы': 'от 3 200 ₽',
+            'Одеяло': 'от 2 800 ₽',
+            'Ковёр': 'от 5 000 ₽',
+            'Одежда': 'от 2 000 ₽',
+            'Обувь': 'от 2 500 ₽',
+            'Мебель': 'от 4 500 ₽',
+            'Текстиль': 'от 2 800 ₽'
+        };
+
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            document.getElementById('chat-window').classList.toggle('active', chatOpen);
+            document.getElementById('chat-icon-open').style.display = chatOpen ? 'none' : 'block';
+            document.getElementById('chat-icon-close').style.display = chatOpen ? 'block' : 'none';
+            document.getElementById('chat-unread').style.display = chatOpen ? 'none' : 'flex';
+            if (chatOpen && botStep === 0) {
+                startBot();
+            }
+        }
+
+        function addBotMessage(text, buttons) {
+            const messages = document.getElementById('chat-messages');
+            const inputArea = document.querySelector('.chat-input-area');
+            
+            if (buttons && buttons.length > 0) {
+                inputArea.classList.add('chat-input-hidden');
+            }
+            
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-message bot';
+                botMsg.innerHTML = '<div class="chat-bubble">' + text + '</div><div class="chat-time">сейчас</div>';
+                messages.appendChild(botMsg);
+                messages.scrollTop = messages.scrollHeight;
+                
+                if (buttons && buttons.length > 0) {
+                    const quickReplies = document.createElement('div');
+                    quickReplies.className = 'chat-quick-replies';
+                    buttons.forEach(btn => {
+                        const button = document.createElement('button');
+                        button.className = 'chat-quick-btn';
+                        button.textContent = btn.label;
+                        button.onclick = () => {
+                            quickReplies.remove();
+                            inputArea.classList.remove('chat-input-hidden');
+                            addUserMessage(btn.label);
+                            if (btn.action) btn.action();
+                        };
+                        quickReplies.appendChild(button);
+                    });
+                    messages.appendChild(quickReplies);
+                    messages.scrollTop = messages.scrollHeight;
+                }
+            }, 600);
+        }
+
+        function addUserMessage(text) {
+            const messages = document.getElementById('chat-messages');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message user';
+            userMsg.innerHTML = '<div class="chat-bubble">' + text + '</div><div class="chat-time">сейчас</div>';
+            messages.appendChild(userMsg);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function startBot() {
+            botStep = 1;
+            addBotMessage('Здравствуйте! Меня зовут Алина, я менеджер CleanMe. Помогу рассчитать стоимость и оформить заказ. Что нужно почистить?', [
+                { label: 'Одежда', action: () => selectCategory('Одежда') },
+                { label: 'Обувь', action: () => selectCategory('Обувь') },
+                { label: 'Мебель', action: () => selectCategory('Мебель') },
+                { label: 'Текстиль', action: () => selectCategory('Текстиль') }
+            ]);
+        }
+
+        function selectCategory(cat) {
+            userOrder.category = cat;
+            botStep = 2;
+            
+            const items = {
+                'Одежда': [
+                    { label: 'Куртка / пальто', action: () => selectItem('Куртка / пальто') },
+                    { label: 'Платье / костюм', action: () => selectItem('Платье / костюм') },
+                    { label: 'Пуховик', action: () => selectItem('Пуховик') },
+                    { label: 'Детская одежда', action: () => selectItem('Детская одежда') }
+                ],
+                'Обувь': [
+                    { label: 'Кроссовки', action: () => selectItem('Кроссовки') },
+                    { label: 'Туфли / сапоги', action: () => selectItem('Туфли / сапоги') },
+                    { label: 'Ботинки', action: () => selectItem('Ботинки') }
+                ],
+                'Мебель': [
+                    { label: 'Диван', action: () => selectItem('Диван') },
+                    { label: 'Кресло', action: () => selectItem('Кресло') },
+                    { label: 'Матрас', action: () => selectItem('Матрас') }
+                ],
+                'Текстиль': [
+                    { label: 'Шторы', action: () => selectItem('Шторы') },
+                    { label: 'Одеяло', action: () => selectItem('Одеяло') },
+                    { label: 'Ковёр', action: () => selectItem('Ковёр') }
+                ]
+            };
+
+            addBotMessage('Какая ' + cat.toLowerCase() + '?', items[cat]);
+        }
+
+        function selectItem(item) {
+            userOrder.item = item;
+            botStep = 3;
+            addBotMessage(item + ' — это популярная услуга! Чем могу помочь?', [
+                { label: 'Вызвать курьера', action: () => courierFlow() },
+                { label: 'Узнать стоимость', action: () => priceFlow(item) }
+            ]);
+        }
+
+        function priceFlow(item) {
+            const price = prices[item] || 'от 2 500 ₽';
+            addBotMessage('Примерная стоимость чистки — ' + price + '. Итоговая цена зависит от степени загрязнения и материала. Менеджер назовёт точную сумму после осмотра.', [
+                { label: 'Вызвать курьера', action: () => courierFlow() },
+                { label: 'Спасибо, пока', action: () => addBotMessage('Хорошо! Если понадобится помощь — пишите. Хорошего дня!') }
+            ]);
+        }
+
+        function courierFlow() {
+            botStep = 4;
+            addBotMessage('Укажите адрес забора:');
+            document.getElementById('chat-input').placeholder = 'Введите адрес...';
+            window.waitingFor = 'address';
+        }
+
+        function askPhone() {
+            botStep = 5;
+            addBotMessage('Оставьте номер телефона — перезвоним через 5 минут для подтверждения и точного расчёта цены.');
+            document.getElementById('chat-input').placeholder = '+7 (___) ___-__-__';
+            window.waitingFor = 'phone';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addUserMessage(text);
+            input.value = '';
+
+            if (window.waitingFor === 'address') {
+                userOrder.address = text;
+                window.waitingFor = null;
+                addBotMessage('Адрес принят: ' + text + '. Оставьте номер телефона — перезвоним для подтверждения.');
+                document.getElementById('chat-input').placeholder = '+7 (___) ___-__-__';
+                window.waitingFor = 'phone';
+            } else if (window.waitingFor === 'phone') {
+                userOrder.phone = text;
+                window.waitingFor = null;
+                addBotMessage('Спасибо! Номер ' + text + ' принят. Перезвоним в ближайшее время для подтверждения заказа. Хорошего дня!');
+                console.log('Lead saved:', userOrder);
+            } else {
+                addBotMessage('Спасибо за сообщение! Чем могу помочь?', [
+                    { label: 'Одежда', action: () => selectCategory('Одежда') },
+                    { label: 'Обувь', action: () => selectCategory('Обувь') },
+                    { label: 'Узнать стоимость', action: () => addBotMessage('Уточните, что нужно почистить — я назову примерную цену.') }
+                ]);
+            }
+        }
+
+        // Chat knock animation + sound
+        function knockChat() {
+            if (chatOpen) return;
+            const toggle = document.getElementById('chat-toggle');
+            toggle.classList.add('nock');
+            
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            } catch(e) {}
+            
+            setTimeout(() => toggle.classList.remove('nock'), 500);
+        }
+        setInterval(knockChat, 10000);
+        setTimeout(knockChat, 4000);
+    </script>
+</body>
+</html>

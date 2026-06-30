@@ -1,0 +1,2850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanMe — Химчистка с доставкой по Москве</title>
+    <meta name="description" content="Химчистка с доставкой по Москве. Закажи за 2 минуты — заберём через 30 минут. Оплати после результата. Скидка 20% на первый заказ.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-white: #FFFFFF;
+            --color-black: #000000;
+            --color-gray-50: #F9FAFB;
+            --color-gray-100: #F3F4F6;
+            --color-gray-200: #E5E7EB;
+            --color-gray-300: #D1D5DB;
+            --color-gray-400: #9CA3AF;
+            --color-gray-500: #6B7280;
+            --color-gray-600: #4B5563;
+            --color-gray-700: #374151;
+            --color-gray-800: #1F2937;
+            --color-gray-900: #111827;
+            --color-green-400: #34D399;
+            --color-green-500: #10B981;
+            --color-green-600: #059669;
+            --color-green-700: #047857;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-gray-600);
+            background-color: var(--color-white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-gray-100);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-black);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--color-green-500);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-gray-600);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav a:hover {
+            color: var(--color-black);
+        }
+
+        .header-phone {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-black);
+            text-decoration: none;
+        }
+
+        .header-cta {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: var(--color-green-500);
+            color: var(--color-white);
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .header-cta:hover {
+            background: var(--color-green-600);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .burger span {
+            width: 24px;
+            height: 2px;
+            background: var(--color-black);
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 160px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('1 экран.png') center/cover no-repeat;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.85) 100%);
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--color-green-500);
+            color: var(--color-white);
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 100px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--color-black);
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            line-height: 1.5;
+            color: var(--color-gray-600);
+            margin-bottom: 40px;
+        }
+
+        .hero-form {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-gray-700);
+            margin-bottom: 8px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--color-gray-300);
+            border-radius: 12px;
+            font-family: var(--font-family);
+            font-size: 16px;
+            color: var(--color-black);
+            background: var(--color-white);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-green-500);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236B7280' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 5.646a.5.5 0 0 1 .708 0L8 8.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 16px 32px;
+            background: var(--color-green-500);
+            color: var(--color-white);
+            font-family: var(--font-family);
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-green-600);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 13px;
+            color: var(--color-gray-400);
+            margin-top: 12px;
+        }
+
+        .hero-social-proof {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--color-gray-500);
+        }
+
+        .hero-social-proof strong {
+            color: var(--color-green-500);
+        }
+
+        /* ===== STEPS ===== */
+        .steps {
+            padding: 120px 0;
+            background: var(--color-white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--color-black);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--color-gray-500);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, var(--color-green-400) 0, var(--color-green-400) 8px, transparent 8px, transparent 16px);
+            z-index: 0;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-green-400) 0%, var(--color-green-600) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.25);
+        }
+
+        .step-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--color-white);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--color-green-500);
+            color: var(--color-white);
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 50%;
+            margin-bottom: 16px;
+        }
+
+        .step-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            font-size: 14px;
+            color: var(--color-gray-500);
+            line-height: 1.6;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            padding: 120px 0;
+            background: var(--color-gray-50);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--color-gray-100);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 200px;
+            background: var(--color-gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .service-content {
+            padding: 32px;
+        }
+
+        .service-content h3 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .service-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-green-500);
+            margin-bottom: 12px;
+        }
+
+        .service-price small {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--color-gray-400);
+        }
+
+        .service-content p {
+            font-size: 15px;
+            color: var(--color-gray-500);
+            margin-bottom: 24px;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px 24px;
+            background: var(--color-white);
+            color: var(--color-black);
+            font-family: var(--font-family);
+            font-size: 14px;
+            font-weight: 600;
+            border: 2px solid var(--color-gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-gray-300);
+            background: var(--color-gray-50);
+        }
+
+        /* ===== BEFORE/AFTER ===== */
+        .before-after {
+            padding: 120px 0;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .case-card {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--color-gray-100);
+        }
+
+        .case-images {
+            position: relative;
+            height: 240px;
+            background: var(--color-gray-100);
+            display: flex;
+        }
+
+        .case-images .before,
+        .case-images .after {
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-gray-500);
+        }
+
+        .case-images .before {
+            background: var(--color-gray-200);
+        }
+
+        .case-images .after {
+            background: var(--color-green-500);
+            color: var(--color-white);
+        }
+
+        .case-content {
+            padding: 24px;
+        }
+
+        .case-content h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .case-content p {
+            font-size: 14px;
+            color: var(--color-gray-500);
+            margin-bottom: 16px;
+        }
+
+        .case-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--color-gray-400);
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews {
+            padding: 120px 0;
+            background: var(--color-gray-50);
+            position: relative;
+        }
+
+        .reviews-wrapper {
+            position: relative;
+            padding: 0 60px;
+        }
+
+        .reviews-grid {
+            overflow: hidden;
+        }
+
+        .reviews-track {
+            display: flex;
+            gap: 24px;
+            transition: transform 0.4s ease;
+        }
+
+        .review-card {
+            flex-shrink: 0;
+            background: var(--color-white);
+            border-radius: 16px;
+            padding: 32px 40px;
+            border: 1px solid var(--color-gray-100);
+        }
+
+        .review-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            background: var(--color-white);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            z-index: 10;
+        }
+
+        .review-nav:hover {
+            border-color: var(--color-green-500);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.2);
+        }
+
+        .review-nav svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--color-gray-600);
+            transition: stroke 0.2s;
+        }
+
+        .review-nav:hover svg {
+            stroke: var(--color-green-500);
+        }
+
+        .review-nav-prev {
+            left: 0;
+        }
+
+        .review-nav-next {
+            right: 0;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 20px;
+        }
+
+        .review-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--color-gray-700);
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 50%;
+            background: var(--color-green-500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 18px;
+            font-weight: 600;
+            overflow: hidden;
+        }
+
+        .review-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--color-black);
+        }
+
+        .review-info p {
+            font-size: 13px;
+            color: var(--color-gray-400);
+        }
+
+        @media (max-width: 1024px) {
+            .review-card {
+                min-width: calc((100% - 24px) / 2);
+            }
+            .review-nav {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+        }
+
+        @media (max-width: 480px) {
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            padding: 120px 0;
+        }
+
+        .faq-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border: 1px solid var(--color-gray-200);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 20px 24px;
+            background: var(--color-white);
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-family);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-black);
+            text-align: left;
+            transition: background 0.2s;
+        }
+
+        .faq-question:hover {
+            background: var(--color-gray-50);
+        }
+
+        .faq-icon {
+            font-size: 24px;
+            color: var(--color-gray-400);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+            margin-left: 16px;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 20px;
+            font-size: 15px;
+            color: var(--color-gray-600);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            padding: 120px 0;
+        }
+
+        .cta-inner {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .cta p {
+            font-size: 18px;
+            color: var(--color-gray-400);
+            margin-bottom: 40px;
+        }
+
+        .cta-form {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .cta-timer {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .timer-block {
+            background: #FEF2F2;
+            border-radius: 8px;
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        .timer-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #EF4444;
+            line-height: 1;
+        }
+
+        .timer-label {
+            font-size: 11px;
+            color: var(--color-gray-500);
+            margin-top: 4px;
+        }
+
+        .cta-social {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--color-gray-400);
+        }
+
+        .cta-social strong {
+            color: var(--color-green-500);
+        }
+
+        /* ===== CONTACTS ===== */
+        .contacts {
+            padding: 120px 0;
+            background: var(--color-gray-50);
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            overflow: hidden;
+        }
+
+        .contacts-items {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px 24px;
+            align-content: start;
+        }
+
+        .contacts-map {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .contacts-map iframe {
+            width: 100%;
+            height: 380px;
+            border: none;
+            display: block;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--color-green-500);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .contact-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 4px;
+        }
+
+        .contact-info p {
+            font-size: 15px;
+            color: var(--color-gray-500);
+        }
+
+        .contact-info a {
+            color: var(--color-green-500);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 300px;
+            background: var(--color-gray-200);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-gray-500);
+            font-size: 14px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--color-black);
+            color: var(--color-white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand .logo {
+            color: var(--color-white);
+            font-size: 28px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--color-gray-400);
+            line-height: 1.7;
+            max-width: 280px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .footer-social a:hover {
+            background: var(--color-green-500);
+        }
+
+        .footer-social svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--color-white);
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-white);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: var(--color-gray-400);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-green-400);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: var(--color-gray-500);
+        }
+
+        .footer-bottom a {
+            font-size: 13px;
+            color: var(--color-gray-500);
+            text-decoration: none;
+            margin-left: 24px;
+        }
+
+        .footer-bottom a:hover {
+            color: var(--color-white);
+        }
+
+        /* ===== FLOATING BUTTONS ===== */
+
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--color-white);
+            border-top: 1px solid var(--color-gray-200);
+            padding: 12px 24px;
+            z-index: 998;
+            display: none;
+        }
+
+        .sticky-cta .btn-primary {
+            margin: 0;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 56px;
+            }
+
+            .section-header h2 {
+                font-size: 40px;
+            }
+
+            .cta h2 {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .header-phone {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 120px 0 80px;
+            }
+
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero-subtitle {
+                font-size: 17px;
+            }
+
+            .hero-form {
+                padding: 24px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                margin-bottom: 48px;
+            }
+
+            .section-header h2 {
+                font-size: 32px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+
+            .step-card {
+                padding: 24px 16px;
+            }
+
+            .step-number {
+                font-size: 48px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .contacts-items {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts-map {
+                position: static;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .footer-bottom a {
+                margin-left: 0;
+                margin-right: 16px;
+            }
+
+            .faq-list {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .sticky-cta {
+                display: block;
+            }
+
+            .chat-widget {
+                bottom: 80px;
+            }
+
+            .cta h2 {
+                font-size: 32px;
+            }
+
+            .timer-number {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .step-card {
+                text-align: left;
+                display: flex;
+                gap: 16px;
+                align-items: flex-start;
+            }
+
+            .step-number {
+                font-size: 36px;
+                margin-bottom: 0;
+            }
+        }
+
+        /* ===== POPUP MODAL ===== */
+        .popup-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .popup-overlay.active {
+            display: flex;
+        }
+
+        .popup {
+            background: var(--color-white);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 440px;
+            width: 100%;
+            position: relative;
+            animation: popupIn 0.3s ease;
+        }
+
+        @keyframes popupIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background: var(--color-gray-100);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--color-gray-500);
+            transition: background 0.2s;
+        }
+
+        .popup-close:hover {
+            background: var(--color-gray-200);
+        }
+
+        .popup h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .popup p {
+            font-size: 14px;
+            color: var(--color-gray-500);
+            margin-bottom: 24px;
+        }
+
+        .popup-success {
+            text-align: center;
+            display: none;
+        }
+
+        .popup-success.active {
+            display: block;
+        }
+
+        .popup-success svg {
+            margin-bottom: 16px;
+        }
+
+        .popup-success h3 {
+            color: var(--color-green-500);
+        }
+
+        /* ===== LIVE CHAT WIDGET ===== */
+        .chat-widget {
+            position: fixed;
+            bottom: 96px;
+            right: 24px;
+            z-index: 999;
+        }
+
+        .chat-toggle {
+            width: 60px;
+            height: 60px;
+            background: var(--color-green-500);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        .chat-unread {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 20px;
+            height: 20px;
+            background: #EF4444;
+            border-radius: 50%;
+            border: 2px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .chat-window {
+            position: absolute;
+            bottom: 72px;
+            right: 0;
+            width: 360px;
+            height: 480px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            animation: chatIn 0.3s ease;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        @keyframes chatIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .chat-header {
+            background: var(--color-green-500);
+            color: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .chat-status {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .chat-close:hover {
+            opacity: 1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #F9FAFB;
+        }
+
+        .chat-message {
+            display: flex;
+            flex-direction: column;
+            max-width: 85%;
+        }
+
+        .chat-message.bot {
+            align-self: flex-start;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+        }
+
+        .chat-bubble {
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .chat-message.bot .chat-bubble {
+            background: white;
+            color: var(--color-gray-700);
+            border: 1px solid var(--color-gray-100);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-message.user .chat-bubble {
+            background: var(--color-green-500);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-time {
+            font-size: 11px;
+            color: var(--color-gray-400);
+            margin-top: 4px;
+            padding: 0 4px;
+        }
+
+        .chat-message.user .chat-time {
+            text-align: right;
+        }
+
+        .chat-input-area {
+            padding: 12px;
+            border-top: 1px solid var(--color-gray-100);
+            display: flex;
+            gap: 8px;
+            background: white;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--color-gray-200);
+            border-radius: 24px;
+            font-size: 14px;
+            font-family: var(--font-family);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--color-green-500);
+        }
+
+        .chat-send {
+            width: 40px;
+            height: 40px;
+            background: var(--color-green-500);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .chat-send:hover {
+            background: var(--color-green-600);
+        }
+
+        @keyframes chatKnock {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .chat-toggle.knock {
+            animation: chatKnock 0.5s ease;
+        }
+
+        @media (max-width: 480px) {
+            .chat-window {
+                width: calc(100vw - 32px);
+                right: -8px;
+                height: 70vh;
+            }
+        }
+
+        /* Quick Reply Buttons */
+        .chat-quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 0 16px 12px;
+            background: #F9FAFB;
+        }
+
+        .chat-quick-btn {
+            padding: 8px 14px;
+            background: white;
+            border: 1px solid var(--color-green-500);
+            border-radius: 20px;
+            font-size: 13px;
+            font-family: var(--font-family);
+            color: var(--color-green-600);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .chat-quick-btn:hover {
+            background: var(--color-green-500);
+            color: white;
+        }
+
+        .chat-input-hidden {
+            display: none !important;
+        }
+
+        /* ===== CTA BACKGROUND ===== */
+        .cta {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('cta-bg.jpg.png') center/cover no-repeat;
+            z-index: 0;
+        }
+
+        .cta::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.6) 100%);
+            z-index: 1;
+        }
+
+        .cta .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Clean<span>Me</span></a>
+            <nav class="nav">
+                <a href="uslugi.html">Услуги</a>
+                <a href="tseny.html">Цены</a>
+                <a href="kak-rabotaet.html">Как работает</a>
+                <a href="o-nas.html">О нас</a>
+                <a href="kontakty.html">Контакты</a>
+            </nav>
+            <a href="tel:+74951234567" class="header-phone">+7 (495) 123-45-67</a>
+            <a href="lichnyy-kabinet.html" class="header-cta">Личный кабинет</a>
+            <div class="burger" onclick="document.querySelector('.nav').classList.toggle('active')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <div class="hero-badge">Скидка 20% на первый заказ</div>
+                <h1>Химчистка с доставкой по Москве</h1>
+                <p class="hero-subtitle">Закажи за 2 минуты — заберём через 30 минут. Оплати после результата. Без предоплаты.</p>
+                <div class="hero-social-proof">
+                    Уже <strong>1 247 клиентов</strong> воспользовались услугами CleanMe
+                </div>
+            </div>
+            <div class="hero-form">
+                <div class="form-title">Быстрый заказ</div>
+                <form id="order">
+                    <div class="form-group">
+                        <label>Что чистим</label>
+                        <select>
+                            <option>Выберите категорию</option>
+                            <option>Одежда</option>
+                            <option>Обувь</option>
+                            <option>Мебель</option>
+                            <option>Домашний текстиль</option>
+                            <option>Аксессуары</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Когда забрать</label>
+                            <select>
+                                <option>Сегодня</option>
+                                <option>Завтра</option>
+                                <option>Выбрать дату</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Время</label>
+                            <select>
+                                <option>Утро (8–12)</option>
+                                <option>День (12–17)</option>
+                                <option>Вечер (17–21)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" placeholder="+7 (___) ___-__-__">
+                    </div>
+                    <button type="submit" class="btn-primary">ЗАКАЗАТЬ СО СКИДКОЙ 20%</button>
+                    <p class="form-note">Перезвоним через 5 минут для подтверждения</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="steps" id="how">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>4 простых шага — и ваша вещь как новая</h2>
+                <p>Проще, чем заказать кофе. Вы даже не встанете с дивана.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card fade-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <div class="step-number">1</div>
+                    <h3>Оставьте заявку</h3>
+                    <p>Выберите услугу на сайте или позвоните. Укажите, что нужно почистить, и удобное время.</p>
+                </div>
+                <div class="step-card fade-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    </div>
+                    <div class="step-number">2</div>
+                    <h3>Курьер заберёт вещи</h3>
+                    <p>Курьер приедет в указанное время. Заберёт вещи, проверит состояние и оформит чек.</p>
+                </div>
+                <div class="step-card fade-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <div class="step-number">3</div>
+                    <h3>Профессиональная чистка</h3>
+                    <p>Сертифицированные составы и оборудование. Средний срок — 24–48 часов.</p>
+                </div>
+                <div class="step-card fade-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <div class="step-number">4</div>
+                    <h3>Доставим чистые вещи</h3>
+                    <p>Курьер привезёт в указанное время. Оплачиваете — только если всё идеально.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>Что мы чистим — и сколько это стоит</h2>
+                <p>Фиксированные цены. Без сюрпризов. Точная стоимость — после осмотра курьером.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-up">
+                    <div class="service-image">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><path d="M12 2L9 7H3l5 4-2 7 6-4 6 4-2-7 5-4h-6L12 2z"/></svg>
+                    </div>
+                    <div class="service-content">
+                        <h3>Куртки и пальто</h3>
+                        <div class="service-price">от 1 500 ₽ <small>/ штука</small></div>
+                        <p>Верхняя одежда из кожи, текстиля, пуха. Деликатные ткани, меховые вставки.</p>
+                        <button class="btn-secondary" onclick="openPopup()">Заказать</button>
+                    </div>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-image">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><path d="M8 2h8l-2 6h4l-6 14-6-14h4l-2-6z"/></svg>
+                    </div>
+                    <div class="service-content">
+                        <h3>Платья и костюмы</h3>
+                        <div class="service-price">от 1 200 ₽ <small>/ штука</small></div>
+                        <p>Деловая, повседневная, торжественная одежда. Кружево, вышивка, тонкие ткани.</p>
+                        <button class="btn-secondary" onclick="openPopup()">Заказать</button>
+                    </div>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-image">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><path d="M2 18h20v2H2zM4 18V8c0-1 1-2 2-2h1l2 4h8l2-4h1c1 0 2 1 2 2v10"/></svg>
+                    </div>
+                    <div class="service-content">
+                        <h3>Обувь</h3>
+                        <div class="service-price">от 800 ₽ <small>/ пара</small></div>
+                        <p>Кроссовки, туфли, сапоги, ботинки. Кожа, замша, нубук, текстиль.</p>
+                        <button class="btn-secondary" onclick="openPopup()">Заказать</button>
+                    </div>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-image">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><path d="M3 21V8a2 2 0 012-2h6a2 2 0 012 2v13M3 21h10M13 21V11a2 2 0 012-2h4a2 2 0 012 2v10M13 21h8M5 10h4M5 14h4M17 13h2M17 17h2"/></svg>
+                    </div>
+                    <div class="service-content">
+                        <h3>Диваны и кресла</h3>
+                        <div class="service-price">от 2 000 ₽ <small>/ штука</small></div>
+                        <p>Чистка на дому. Прямые и угловые диваны, кресла, пуфы. Выезд курьера.</p>
+                        <button class="btn-secondary" onclick="openPopup()">Заказать</button>
+                    </div>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-image">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><path d="M3 7v11M21 7v11M3 18h18M3 7h18M5 7V5a2 2 0 012-2h10a2 2 0 012 2v2M7 11h.01M17 11h.01"/></svg>
+                    </div>
+                    <div class="service-content">
+                        <h3>Матрасы</h3>
+                        <div class="service-price">от 2 500 ₽ <small>/ штука</small></div>
+                        <p>Глубокая чистка. Удаление клещей, аллергенов, неприятных запахов.</p>
+                        <button class="btn-secondary" onclick="openPopup()">Заказать</button>
+                    </div>
+                </div>
+                <div class="service-card fade-up">
+                    <div class="service-image">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/></svg>
+                    </div>
+                    <div class="service-content">
+                        <h3>Шторы и текстиль</h3>
+                        <div class="service-price">от 1 000 ₽ <small>/ штука</small></div>
+                        <p>Снятие, чистка, установка. Шёлк, органза, вуаль, плотные ткани.</p>
+                        <button class="btn-secondary" onclick="openPopup()">Заказать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEFORE/AFTER -->
+    <section class="before-after" id="cases">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>Наши результаты — фото до и после</h2>
+                <p>Мы не обещаем — мы показываем. Каждая фотография — реальный заказ.</p>
+            </div>
+            <div class="cases-grid">
+                <div class="case-card fade-up">
+                    <div class="case-images">
+                        <div class="before">До</div>
+                        <div class="after">После</div>
+                    </div>
+                    <div class="case-content">
+                        <h3>Кашемировое пальто</h3>
+                        <p>Пятно от вина — выведено полностью. Цвет восстановлен.</p>
+                        <div class="case-meta">
+                            <span>Алексей М.</span>
+                            <span>2 450 ₽</span>
+                        </div>
+                        <button class="btn-secondary" onclick="openPopup()" style="margin-top: 16px;">Заказать</button>
+                    </div>
+                </div>
+                <div class="case-card fade-up">
+                    <div class="case-images">
+                        <div class="before">До</div>
+                        <div class="after">После</div>
+                    </div>
+                    <div class="case-content">
+                        <h3>Детская куртка</h3>
+                        <p>12 стирок без результата — восстановили за сутки.</p>
+                        <div class="case-meta">
+                            <span>Елена К.</span>
+                            <span>1 800 ₽</span>
+                        </div>
+                        <button class="btn-secondary" onclick="openPopup()" style="margin-top: 16px;">Заказать</button>
+                    </div>
+                </div>
+                <div class="case-card fade-up">
+                    <div class="case-images">
+                        <div class="before">До</div>
+                        <div class="after">После</div>
+                    </div>
+                    <div class="case-content">
+                        <h3>Диван-кровать</h3>
+                        <p>8 лет без чистки — восстановлен цвет и запах.</p>
+                        <div class="case-meta">
+                            <span>Ольга С.</span>
+                            <span>3 200 ₽</span>
+                        </div>
+                        <button class="btn-secondary" onclick="openPopup()" style="margin-top: 16px;">Заказать</button>
+                    </div>
+                </div>
+                <div class="case-card fade-up">
+                    <div class="case-images">
+                        <div class="before">До</div>
+                        <div class="after">После</div>
+                    </div>
+                    <div class="case-content">
+                        <h3>Свадебное платье</h3>
+                        <p>Тюль, кружево, вышивка — без повреждений.</p>
+                        <div class="case-meta">
+                            <span>Мария П.</span>
+                            <span>3 500 ₽</span>
+                        </div>
+                        <button class="btn-secondary" onclick="openPopup()" style="margin-top: 16px;">Заказать</button>
+                    </div>
+                </div>
+                <div class="case-card fade-up">
+                    <div class="case-images">
+                        <div class="before">До</div>
+                        <div class="after">После</div>
+                    </div>
+                    <div class="case-content">
+                        <h3>Кроссовки Nike</h3>
+                        <p>Соль и реагенты — как новые за 24 часа.</p>
+                        <div class="case-meta">
+                            <span>Игорь Н.</span>
+                            <span>900 ₽</span>
+                        </div>
+                        <button class="btn-secondary" onclick="openPopup()" style="margin-top: 16px;">Заказать</button>
+                    </div>
+                </div>
+                <div class="case-card fade-up">
+                    <div class="case-images">
+                        <div class="before">До</div>
+                        <div class="after">После</div>
+                    </div>
+                    <div class="case-content">
+                        <h3>Шторы из шёлка</h3>
+                        <p>Деликатная чистка без снятия. Результат — 5 дней.</p>
+                        <div class="case-meta">
+                            <span>Дмитрий В.</span>
+                            <span>2 800 ₽</span>
+                        </div>
+                        <button class="btn-secondary" onclick="openPopup()" style="margin-top: 16px;">Заказать</button>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 48px;" class="fade-up">
+                <button class="btn-primary" onclick="openPopup()" style="display: inline-flex; width: auto; padding: 16px 48px;">Хочу так же — заказать чистку</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>Что говорят наши клиенты</h2>
+                <p>847 отзывов на Яндекс.Картах. Средний рейтинг — 4.9 из 5.</p>
+            </div>
+            <div class="reviews-wrapper fade-up">
+                <button class="review-nav review-nav-prev" onclick="scrollReviews(-1)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <div class="reviews-grid" id="reviews-grid">
+                <div class="reviews-track" id="reviews-track">
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">«Почистили кашемировое пальто — как новое. Думал, уже не спасти. Курьер приехал точно вовремя, всё оформил за 5 минут. Теперь только к вам.»</p>
+                        <div class="review-author">
+                            <div class="review-avatar">А</div>
+                            <div class="review-info">
+                                <h4>Алексей М., 34 года</h4>
+                                <p>15 июня 2026 · Чистка пальто, 2 450 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">«С детьми — настоящий кошмар. Пятна от сока, шоколада, земли. Пробовала стирать сама — ничего не помогало. Здесь почистили 3 куртки за 2 дня.»</p>
+                        <div class="review-author">
+                            <div class="review-avatar">Е</div>
+                            <div class="review-info">
+                                <h4>Елена К., 29 лет</h4>
+                                <p>10 июня 2026 · Чистка детской одежды, 2 400 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">«В другой химчистке сказали — ждите 5 дней. Здесь сделали за 2. И дешевле на 800 рублей. Курьер приехал, забрал, привез. Неудобства — ноль.»</p>
+                        <div class="review-author">
+                            <div class="review-avatar">Д</div>
+                            <div class="review-info">
+                                <h4>Дмитрий В., 41 год</h4>
+                                <p>5 июня 2026 · Чистка куртки, 1 500 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">«Заказывала чистку дивана после ремонта — строители оставили следы от краски. Убрали всё! Диван выглядит как новый. Очень благодарна.»</p>
+                        <div class="review-author">
+                            <div class="review-avatar">О</div>
+                            <div class="review-info">
+                                <h4>Ольга С., 36 лет</h4>
+                                <p>1 июня 2026 · Чистка дивана, 3 200 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">«Кроссовки после зимы — соль, реагенты, грязь. Думал, выбрасывать. Здесь вернули им жизнь за 24 часа. Белые как новые!»</p>
+                        <div class="review-author">
+                            <div class="review-avatar">И</div>
+                            <div class="review-info">
+                                <h4>Игорь П., 28 лет</h4>
+                                <p>28 мая 2026 · Чистка кроссовок, 900 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">«Чистила шторы в квартире — сняли, почистили, повесили обратно. Удобно, что не нужно было ничего снимать самой. Результат отличный.»</p>
+                        <div class="review-author">
+                            <div class="review-avatar">Н</div>
+                            <div class="review-info">
+                                <h4>Наталья А., 52 года</h4>
+                                <p>22 мая 2026 · Чистка штор, 2 800 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">«Заказывал срочную чистку костюма перед деловой встречей. Сделали за 12 часов, как обещали. Костюм выглядит безупречно. Спасибо!»</p>
+                        <div class="review-author">
+                            <div class="review-avatar">С</div>
+                            <div class="review-info">
+                                <h4>Сергей Л., 45 лет</h4>
+                                <p>18 мая 2026 · Срочная чистка костюма, 2 700 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <p class="review-text">«После затопления у соседей — матрас был в ужасном состоянии. Подумала, придётся выбрасывать. Но CleanMe спасли! Матрас как новый, запаха нет.»</p>
+                        <div class="review-author">
+                            <div class="review-avatar">М</div>
+                            <div class="review-info">
+                                <h4>Марина В., 38 лет</h4>
+                                <p>12 мая 2026 · Чистка матраса, 3 500 ₽</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                <button class="review-nav review-nav-next" onclick="scrollReviews(1)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>Частые вопросы — честные ответы</h2>
+                <p>Мы ничего не скрываем. Если не нашли ответ — напишите нам.</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item fade-up">
+                    <button class="faq-question">
+                        Сколько стоит чистка куртки?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">От 1 500 ₽. Точная стоимость зависит от ткани, размера и степени загрязнения. Курьер осмотрит вещь при заборе и назовёт точную цену. Без скрытых доплат.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up">
+                    <button class="faq-question">
+                        Как долго длится чистка?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Стандартный срок — 24–48 часов. Срочная чистка — за 12 часов (стоимость увеличивается на 50%). Точный срок озвучит менеджер после осмотра вещи.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up">
+                    <button class="faq-question">
+                        Что будет, если вы испортите вещь?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Мы несём полную ответственность. Если вещь будет повреждена — вернём деньги в полном объёме. Плюс страхование на сумму до 50 000 ₽. За 3 года работы ни одного случая порчи.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up">
+                    <button class="faq-question">
+                        Какие составы вы используете?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Только профессиональные, сертифицированные составы. Безопасны для детей, аллергиков и домашних животных. Составы можно посмотреть на нашем сайте в разделе «О нас».</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up">
+                    <button class="faq-question">
+                        Как вы забираете и возвращаете вещи?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Курьер приезжает в удобное для вас время. Забирает вещи, проверяет их состояние, оформляет чек. После чистки — привозит обратно. Забор и доставка — бесплатно по Москве в пределах МКАД.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up">
+                    <button class="faq-question">
+                        Можно ли оплатить картой?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Да. Принимаем наличные и банковские карты. Курьер при себе имеет терминал. Также можно оплатить онлайн при заказе на сайте.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up">
+                    <button class="faq-question">
+                        Работаете ли вы в выходные?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Да. Мы работаем ежедневно с 8:00 до 22:00. Заказы на сайте принимаем круглосуточно. Курьеры работают каждый день, включая праздники.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up">
+                    <button class="faq-question">
+                        Есть ли скидки?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Первый заказ — скидка 20%. Постоянным клиентам — персональные скидки до 15%. Для бизнеса — специальные тарифы при регулярных заказах.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up">
+                    <button class="faq-question">
+                        Чистите ли вы мех и шёлк?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Да. Деликатные ткани — наша специализация. Работаем с кашемиром, шёлком, мехом, бархатом. Страхование включено в стоимость.</div>
+                    </div>
+                </div>
+                <div class="faq-item fade-up">
+                    <button class="faq-question">
+                        Как отследить статус заказа?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">В личном кабинете на сайте — в реальном времени. Также получаете SMS-уведомления на каждом этапе: забран → в работе → готов → доставлен.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <div class="cta-inner fade-up">
+                <h2>Закажи первый заказ со скидкой 20%</h2>
+                <p>Без предоплаты. Оплатишь после результата. Вернём деньги, если не понравится.</p>
+                <div class="cta-form">
+                    <div class="cta-timer">
+                        <div class="timer-block">
+                            <div class="timer-number" id="hours">02</div>
+                            <div class="timer-label">часа</div>
+                        </div>
+                        <div class="timer-block">
+                            <div class="timer-number" id="minutes">14</div>
+                            <div class="timer-label">минут</div>
+                        </div>
+                        <div class="timer-block">
+                            <div class="timer-number" id="seconds">37</div>
+                            <div class="timer-label">секунд</div>
+                        </div>
+                    </div>
+                    <form>
+                        <div class="form-group">
+                            <label>Что чистим</label>
+                            <select>
+                                <option>Выберите категорию</option>
+                                <option>Одежда</option>
+                                <option>Обувь</option>
+                                <option>Мебель</option>
+                                <option>Домашний текстиль</option>
+                                <option>Аксессуары</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Когда забрать</label>
+                                <select>
+                                    <option>Сегодня</option>
+                                    <option>Завтра</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Время</label>
+                                <select>
+                                    <option>Утро (8–12)</option>
+                                    <option>День (12–17)</option>
+                                    <option>Вечер (17–21)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Телефон</label>
+                            <input type="tel" placeholder="+7 (___) ___-__-__">
+                        </div>
+                        <button type="submit" class="btn-primary">ПОЛУЧИТЬ СКИДКУ 20%</button>
+                    </form>
+                    <p class="cta-social">Сегодня уже заказали <strong>12 человек</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2>Мы всегда на связи</h2>
+                <p>Выберите удобный способ: позвоните, напишите или приходите.</p>
+            </div>
+            <div class="contacts-grid">
+                <div class="contacts-items">
+                    <div class="contact-item fade-up">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </div>
+                        <div class="contact-info">
+                            <h3>Телефон</h3>
+                            <p><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+                            <p>Ежедневно 8:00–22:00</p>
+                        </div>
+                    </div>
+                    <div class="contact-item fade-up">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 35 35" fill="white"><path d="M16.8395 0.0245314C6.44653 0.567588 -0.413947 8.71853 0.0194105 18.9969C0.208722 23.4958 2.01737 27.367 2.44575 31.6368C2.55545 32.7428 2.23653 34.108 3.51196 34.5913C5.08142 35.1841 7.48786 34.1877 8.80309 33.276C9.25149 32.9721 9.67998 32.6183 10.0089 32.1799C11.369 33.0817 12.6593 33.9536 14.2786 34.3422C21.4082 36.0511 29.2203 32.14 32.6929 25.8574C39.2197 14.0546 30.3961 -0.682958 16.8395 0.0245314ZM12.8039 24.6567C12.2409 25.0952 11.6978 25.693 11.0751 26.0367C10.1733 26.5201 9.89418 26.0168 9.55547 25.2197C8.48926 22.6838 8.35966 18.3642 8.98245 15.7086C9.81954 12.0965 12.6145 8.91779 16.4559 8.57909C20.342 8.2353 23.9491 10.2083 25.5782 13.7706C29.1855 21.6973 19.9534 29.5243 12.8039 24.6617V24.6567Z" fill="white"/></svg>
+                        </div>
+                        <div class="contact-info">
+                            <h3>Макс</h3>
+                            <p><a href="#">+7 (495) 123-45-67</a></p>
+                            <p>Ответ до 5 минут</p>
+                        </div>
+                    </div>
+                    <div class="contact-item fade-up">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                        <div class="contact-info">
+                            <h3>Email</h3>
+                            <p><a href="mailto:info@cleanme.ru">info@cleanme.ru</a></p>
+                            <p>Ответ до 1 часа</p>
+                        </div>
+                    </div>
+                    <div class="contact-item fade-up">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        </div>
+                        <div class="contact-info">
+                            <h3>Адрес пункта приёма</h3>
+                            <p>ул. Арбат, д. 24, стр. 1</p>
+                            <p>Ежедневно 9:00–20:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contacts-map fade-up">
+                    <iframe src="https://yandex.ru/map-widget/v1/?ll=37.617644%2C55.755819&z=14&pt=37.617644,55.755819,pm2rdm&lang=ru_RU" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Clean<span>Me</span></a>
+                    <p>Профессиональная химчистка с доставкой по Москве. Забираем, чистим, доставляем.</p>
+                    <div class="footer-social">
+                        <a href="tel:+74951234567" aria-label="Телефон">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </a>
+                        <a href="mailto:info@cleanme.ru" aria-label="Почта">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Макс">
+                            <svg viewBox="0 0 35 35"><path d="M16.8395 0.0245314C6.44653 0.567588 -0.413947 8.71853 0.0194105 18.9969C0.208722 23.4958 2.01737 27.367 2.44575 31.6368C2.55545 32.7428 2.23653 34.108 3.51196 34.5913C5.08142 35.1841 7.48786 34.1877 8.80309 33.276C9.25149 32.9721 9.67998 32.6183 10.0089 32.1799C11.369 33.0817 12.6593 33.9536 14.2786 34.3422C21.4082 36.0511 29.2203 32.14 32.6929 25.8574C39.2197 14.0546 30.3961 -0.682958 16.8395 0.0245314ZM12.8039 24.6567C12.2409 25.0952 11.6978 25.693 11.0751 26.0367C10.1733 26.5201 9.89418 26.0168 9.55547 25.2197C8.48926 22.6838 8.35966 18.3642 8.98245 15.7086C9.81954 12.0965 12.6145 8.91779 16.4559 8.57909C20.342 8.2353 23.9491 10.2083 25.5782 13.7706C29.1855 21.6973 19.9534 29.5243 12.8039 24.6617V24.6567Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Услуги</h4>
+                    <a href="uslugi.html">Одежда</a>
+                    <a href="uslugi.html">Обувь</a>
+                    <a href="uslugi.html">Мебель</a>
+                    <a href="uslugi.html">Текстиль</a>
+                    <a href="uslugi.html">Аксессуары</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Компания</h4>
+                    <a href="o-nas.html">О нас</a>
+                    <a href="kak-rabotaet.html">Как работает</a>
+                    <a href="tseny.html">Цены</a>
+                    <a href="kontakty.html">Контакты</a>
+                    <a href="lichnyy-kabinet.html">Личный кабинет</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                    <a href="#">ул. Арбат, д. 24, стр. 1</a>
+                    <a href="#">Ежедневно 9:00–20:00</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CleanMe. Все права защищены.</p>
+                <p>Не является публичной офертой</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- POPUP MODAL -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup">
+            <button class="popup-close" onclick="closePopup()">✕</button>
+            <div class="popup-form-content">
+                <h3>Оставьте заявку</h3>
+                <p>Перезвоним через 5 минут для подтверждения</p>
+                <form id="popup-form">
+                    <div class="form-group">
+                        <label>Что чистим</label>
+                        <select>
+                            <option>Выберите категорию</option>
+                            <option>Одежда</option>
+                            <option>Обувь</option>
+                            <option>Мебель</option>
+                            <option>Домашний текстиль</option>
+                            <option>Аксессуары</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Когда забрать</label>
+                            <select>
+                                <option>Сегодня</option>
+                                <option>Завтра</option>
+                                <option>Выбрать дату</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Время</label>
+                            <select>
+                                <option>Утро (8–12)</option>
+                                <option>День (12–17)</option>
+                                <option>Вечер (17–21)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input type="tel" placeholder="+7 (___) ___-__-__">
+                    </div>
+                    <button type="submit" class="btn-primary">ЗАКАЗАТЬ СО СКИДКОЙ 20%</button>
+                </form>
+            </div>
+            <div class="popup-success" id="popup-success">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="#10B981"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                <h3>Заявка принята!</h3>
+                <p>Перезвоним через 5 минут для подтверждения заказа.</p>
+                <button class="btn-primary" onclick="closePopup()" style="margin-top: 16px;">Отлично</button>
+            </div>
+        </div>
+    </div>
+    <!-- LIVE CHAT WIDGET -->
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <div>
+                        <div class="chat-name">CleanMe</div>
+                        <div class="chat-status">Онлайн</div>
+                    </div>
+                </div>
+                <button class="chat-close" onclick="toggleChat()">✕</button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Напишите сообщение..." onkeypress="if(event.key==='Enter')sendMessage()">
+                <button class="chat-send" onclick="sendMessage()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                </button>
+            </div>
+        </div>
+        <button class="chat-toggle" id="chat-toggle" onclick="toggleChat()">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white" id="chat-icon-open"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white" id="chat-icon-close" style="display:none"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            <div class="chat-unread" id="chat-unread">1</div>
+        </button>
+    </div>
+
+    <div class="sticky-cta">
+        <a href="#" onclick="openPopup(); return false;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Заказать звонок
+        </a>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Popup Modal
+        function openPopup() {
+            document.getElementById('popup').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('active');
+            document.body.style.overflow = '';
+            document.getElementById('popup-form').style.display = 'block';
+            document.getElementById('popup-success').classList.remove('active');
+        }
+
+        document.getElementById('popup').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('popup')) closePopup();
+        });
+
+        // Popup form submit
+        document.getElementById('popup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('popup-form').style.display = 'none';
+            document.getElementById('popup-success').classList.add('active');
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Timer
+        function startTimer() {
+            let hours = 2, minutes = 14, seconds = 37;
+            
+            setInterval(() => {
+                seconds--;
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                    if (minutes < 0) {
+                        minutes = 59;
+                        hours--;
+                        if (hours < 0) {
+                            hours = 2;
+                            minutes = 14;
+                            seconds = 37;
+                        }
+                    }
+                }
+                
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }, 1000);
+        }
+        startTimer();
+
+        // Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // Sticky CTA
+        window.addEventListener('scroll', () => {
+            const stickyCta = document.querySelector('.sticky-cta');
+            if (window.scrollY > 600) {
+                stickyCta.style.display = 'block';
+            } else {
+                stickyCta.style.display = 'none';
+            }
+        });
+
+        // All forms submit -> show popup success
+        document.querySelectorAll('form:not(#popup-form)').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                openPopup();
+                setTimeout(() => {
+                    document.getElementById('popup-form').style.display = 'none';
+                    document.getElementById('popup-success').classList.add('active');
+                }, 100);
+            });
+        });
+
+        // Live Chat Bot
+        let chatOpen = false;
+        let botStep = 0;
+        let userOrder = { category: '', item: '', delivery: '', address: '', phone: '' };
+
+        const prices = {
+            'Куртка / пальто': 'от 3 500 ₽',
+            'Платье / костюм': 'от 4 200 ₽',
+            'Пуховик': 'от 4 500 ₽',
+            'Детская одежда': 'от 2 000 ₽',
+            'Кроссовки': 'от 2 800 ₽',
+            'Туфли / сапоги': 'от 3 000 ₽',
+            'Ботинки': 'от 2 500 ₽',
+            'Диван': 'от 6 500 ₽',
+            'Кресло': 'от 4 500 ₽',
+            'Матрас': 'от 5 500 ₽',
+            'Шторы': 'от 3 200 ₽',
+            'Одеяло': 'от 2 800 ₽',
+            'Ковёр': 'от 5 000 ₽',
+            'Одежда': 'от 2 000 ₽',
+            'Обувь': 'от 2 500 ₽',
+            'Мебель': 'от 4 500 ₽',
+            'Текстиль': 'от 2 800 ₽'
+        };
+
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            document.getElementById('chat-window').classList.toggle('active', chatOpen);
+            document.getElementById('chat-icon-open').style.display = chatOpen ? 'none' : 'block';
+            document.getElementById('chat-icon-close').style.display = chatOpen ? 'block' : 'none';
+            document.getElementById('chat-unread').style.display = chatOpen ? 'none' : 'flex';
+            if (chatOpen && botStep === 0) {
+                startBot();
+            }
+        }
+
+        function addBotMessage(text, buttons) {
+            const messages = document.getElementById('chat-messages');
+            const inputArea = document.querySelector('.chat-input-area');
+            
+            if (buttons && buttons.length > 0) {
+                inputArea.classList.add('chat-input-hidden');
+            }
+            
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-message bot';
+                botMsg.innerHTML = '<div class="chat-bubble">' + text + '</div><div class="chat-time">сейчас</div>';
+                messages.appendChild(botMsg);
+                messages.scrollTop = messages.scrollHeight;
+                
+                if (buttons && buttons.length > 0) {
+                    const quickReplies = document.createElement('div');
+                    quickReplies.className = 'chat-quick-replies';
+                    buttons.forEach(btn => {
+                        const button = document.createElement('button');
+                        button.className = 'chat-quick-btn';
+                        button.textContent = btn.label;
+                        button.onclick = () => {
+                            quickReplies.remove();
+                            inputArea.classList.remove('chat-input-hidden');
+                            addUserMessage(btn.label);
+                            if (btn.action) btn.action();
+                        };
+                        quickReplies.appendChild(button);
+                    });
+                    messages.appendChild(quickReplies);
+                    messages.scrollTop = messages.scrollHeight;
+                }
+            }, 600);
+        }
+
+        function addUserMessage(text) {
+            const messages = document.getElementById('chat-messages');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message user';
+            userMsg.innerHTML = '<div class="chat-bubble">' + text + '</div><div class="chat-time">сейчас</div>';
+            messages.appendChild(userMsg);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function startBot() {
+            botStep = 1;
+            addBotMessage('Здравствуйте! Меня зовут Алина, я менеджер CleanMe. Помогу рассчитать стоимость и оформить заказ. Что нужно почистить?', [
+                { label: 'Одежда', action: () => selectCategory('Одежда') },
+                { label: 'Обувь', action: () => selectCategory('Обувь') },
+                { label: 'Мебель', action: () => selectCategory('Мебель') },
+                { label: 'Текстиль', action: () => selectCategory('Текстиль') }
+            ]);
+        }
+
+        function selectCategory(cat) {
+            userOrder.category = cat;
+            botStep = 2;
+            
+            const items = {
+                'Одежда': [
+                    { label: 'Куртка / пальто', action: () => selectItem('Куртка / пальто') },
+                    { label: 'Платье / костюм', action: () => selectItem('Платье / костюм') },
+                    { label: 'Пуховик', action: () => selectItem('Пуховик') },
+                    { label: 'Детская одежда', action: () => selectItem('Детская одежда') }
+                ],
+                'Обувь': [
+                    { label: 'Кроссовки', action: () => selectItem('Кроссовки') },
+                    { label: 'Туфли / сапоги', action: () => selectItem('Туфли / сапоги') },
+                    { label: 'Ботинки', action: () => selectItem('Ботинки') }
+                ],
+                'Мебель': [
+                    { label: 'Диван', action: () => selectItem('Диван') },
+                    { label: 'Кресло', action: () => selectItem('Кресло') },
+                    { label: 'Матрас', action: () => selectItem('Матрас') }
+                ],
+                'Текстиль': [
+                    { label: 'Шторы', action: () => selectItem('Шторы') },
+                    { label: 'Одеяло', action: () => selectItem('Одеяло') },
+                    { label: 'Ковёр', action: () => selectItem('Ковёр') }
+                ]
+            };
+
+            addBotMessage('Какая ' + cat.toLowerCase() + '?', items[cat]);
+        }
+
+        function selectItem(item) {
+            userOrder.item = item;
+            botStep = 3;
+            addBotMessage(item + ' — это popular услуга! Чем могу помочь?', [
+                { label: 'Вызвать курьера', action: () => courierFlow() },
+                { label: 'Узнать стоимость', action: () => priceFlow(item) }
+            ]);
+        }
+
+        function priceFlow(item) {
+            const price = prices[item] || 'от 2 500 ₽';
+            addBotMessage('Примерная стоимость чистки — ' + price + '. Итоговая цена зависит от степени загрязнения и материала. Менеджер назовёт точную сумму после осмотра.', [
+                { label: 'Вызвать курьера', action: () => courierFlow() },
+                { label: 'Спасибо, пока', action: () => addBotMessage('Хорошо! Если понадобится помощь — пишите. Хорошего дня! 😊') }
+            ]);
+        }
+
+        function courierFlow() {
+            botStep = 4;
+            addBotMessage('Укажите адрес забора:');
+            document.getElementById('chat-input').placeholder = 'Введите адрес...';
+            window.waitingFor = 'address';
+        }
+
+        function askPhone() {
+            botStep = 5;
+            addBotMessage('Оставьте номер телефона — перезвоним через 5 минут для подтверждения и точного расчёта цены.');
+            document.getElementById('chat-input').placeholder = '+7 (___) ___-__-__';
+            window.waitingFor = 'phone';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addUserMessage(text);
+            input.value = '';
+
+            if (window.waitingFor === 'address') {
+                userOrder.address = text;
+                window.waitingFor = null;
+                addBotMessage('Адрес принят: ' + text + '. Оставьте номер телефона — перезвоним для подтверждения.');
+                document.getElementById('chat-input').placeholder = '+7 (___) ___-__-__';
+                window.waitingFor = 'phone';
+            } else if (window.waitingFor === 'phone') {
+                userOrder.phone = text;
+                window.waitingFor = null;
+                addBotMessage('Спасибо! Номер ' + text + ' принят. Перезвоним в ближайшее время для подтверждения заказа. Хорошего дня! 😊');
+                console.log('Lead saved:', userOrder);
+            } else {
+                addBotMessage('Спасибо за сообщение! Чем могу помочь?', [
+                    { label: 'Одежда', action: () => selectCategory('Одежда') },
+                    { label: 'Обувь', action: () => selectCategory('Обувь') },
+                    { label: 'Узнать стоимость', action: () => addBotMessage('Уточните, что нужно почистить — я назову примерную цену.') }
+                ]);
+            }
+        }
+
+        // Chat knock animation + sound
+        function knockChat() {
+            if (chatOpen) return;
+            const toggle = document.getElementById('chat-toggle');
+            toggle.classList.add('nock');
+            
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            } catch(e) {}
+            
+            setTimeout(() => toggle.classList.remove('nock'), 500);
+        }
+        setInterval(knockChat, 10000);
+
+        function askDescription() {
+            addBotMessage('Опишите, что нужно почистить, или оставьте телефон — перезвоним и всё расскажем.', [
+                { label: '📞 Оставить телефон', action: () => askPhone() }
+            ]);
+        }
+
+        function askDate() {
+            addBotMessage('Укажите дату (например: 05.07):');
+            document.getElementById('chat-input').placeholder = 'ДД.ММ';
+            window.waitingFor = 'date';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addUserMessage(text);
+            input.value = '';
+
+            // Handle text input based on waiting state
+            if (window.waitingFor === 'address') {
+                userOrder.address = text;
+                window.waitingFor = null;
+                addBotMessage('Адрес принят: ' + text + '. Когда забрать?', [
+                    { label: 'Сегодня', action: () => selectDate('Сегодня') },
+                    { label: 'Завтра', action: () => selectDate('Завтра') },
+                    { label: 'Выбрать дату', action: () => askDate() }
+                ]);
+            } else if (window.waitingFor === 'date') {
+                userOrder.date = text;
+                window.waitingFor = null;
+                addBotMessage(text + '. Удобное время?', [
+                    { label: 'Утро (9–12)', action: () => selectTime('Утро (9–12)') },
+                    { label: 'День (12–17)', action: () => selectTime('День (12–17)') },
+                    { label: 'Вечер (17–20)', action: () => selectTime('Вечер (17–20)') }
+                ]);
+            } else if (window.waitingFor === 'phone') {
+                userOrder.phone = text;
+                window.waitingFor = null;
+                addBotMessage('✅ Спасибо! Номер ' + text + ' принят. Перезвоним в ближайшее время для подтверждения. Хорошего дня!');
+                // Here would be AJAX call to save the lead
+                console.log('Lead saved:', userOrder);
+            } else {
+                // Generic response
+                addBotMessage('Спасибо за сообщение! Чем могу помочь?', [
+                    { label: '👔 Одежда', action: () => selectCategory('Одежда') },
+                    { label: '👟 Обувь', action: () => selectCategory('Обувь') },
+                    { label: '📞 Оставить телефон', action: () => askPhone() }
+                ]);
+            }
+        }
+
+        // Chat knock animation + sound
+        function knockChat() {
+            if (chatOpen) return;
+            const toggle = document.getElementById('chat-toggle');
+            toggle.classList.add('nock');
+            
+            // Play knock sound
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.value = 0.1;
+                oscillator.start();
+                gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+                oscillator.stop(audioCtx.currentTime + 0.15);
+            } catch(e) {}
+            
+            setTimeout(() => toggle.classList.remove('nock'), 500);
+        }
+
+        // Knock every 10 seconds
+        setInterval(knockChat, 10000);
+        setTimeout(knockChat, 4000);
+
+        // ESC to close popup
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closePopup();
+        });
+
+        // Reviews Slider
+        let reviewSlide = 0;
+        function getVisibleCards() {
+            const w = window.innerWidth;
+            if (w <= 480) return 1;
+            if (w <= 768) return 2;
+            return 3;
+        }
+        function sizeReviewCards() {
+            const grid = document.getElementById('reviews-grid');
+            const track = document.getElementById('reviews-track');
+            if (!grid || !track) return;
+            const visibleCards = getVisibleCards();
+            const gap = 24;
+            const gridW = grid.offsetWidth;
+            const cardW = (gridW - (visibleCards - 1) * gap) / visibleCards;
+            track.querySelectorAll('.review-card').forEach(function(c) {
+                c.style.width = cardW + 'px';
+            });
+        }
+        function scrollReviews(dir) {
+            const track = document.getElementById('reviews-track');
+            if (!track) return;
+            const cards = track.querySelectorAll('.review-card');
+            const totalCards = cards.length;
+            const visibleCards = getVisibleCards();
+            const maxSlide = Math.max(0, totalCards - visibleCards);
+            reviewSlide = Math.max(0, Math.min(maxSlide, reviewSlide + dir));
+            const gap = 24;
+            const cardWidth = cards[0].offsetWidth + gap;
+            track.style.transform = 'translateX(-' + (reviewSlide * cardWidth) + 'px)';
+        }
+        sizeReviewCards();
+        window.addEventListener('resize', function() {
+            reviewSlide = 0;
+            const track = document.getElementById('reviews-track');
+            if (track) track.style.transform = 'translateX(0)';
+            sizeReviewCards();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanMe — О нас</title>
+    <meta name="description" content="CleanMe — профессиональная химчистка с доставкой по Москве. История, команда, ценности.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --color-white: #FFFFFF;
+            --color-black: #000000;
+            --color-gray-50: #F9FAFB;
+            --color-gray-100: #F3F4F6;
+            --color-gray-200: #E5E7EB;
+            --color-gray-300: #D1D5DB;
+            --color-gray-400: #9CA3AF;
+            --color-gray-500: #6B7280;
+            --color-gray-600: #4B5563;
+            --color-gray-700: #374151;
+            --color-gray-800: #1F2937;
+            --color-gray-900: #111827;
+            --color-green-400: #34D399;
+            --color-green-500: #10B981;
+            --color-green-600: #059669;
+            --color-green-700: #047857;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-family);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-gray-600);
+            background-color: var(--color-white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-gray-100);
+        }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { font-size: 24px; font-weight: 700; color: var(--color-black); text-decoration: none; }
+        .logo span { color: var(--color-green-500); }
+        .nav { display: flex; align-items: center; gap: 32px; }
+        .nav a { font-size: 14px; font-weight: 500; color: var(--color-gray-600); text-decoration: none; transition: color 0.2s; }
+        .nav a:hover, .nav a.active { color: var(--color-black); }
+        .header-phone { font-size: 14px; font-weight: 600; color: var(--color-black); text-decoration: none; }
+        .header-cta {
+            display: inline-flex; align-items: center; padding: 10px 20px;
+            background: var(--color-green-500); color: var(--color-white);
+            font-size: 14px; font-weight: 600; border-radius: 10px;
+            text-decoration: none; transition: background 0.2s;
+        }
+        .header-cta:hover { background: var(--color-green-600); }
+        .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+        .burger span { width: 24px; height: 2px; background: var(--color-black); transition: all 0.3s; }
+
+        /* ===== HERO ===== */
+        .hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(180deg, var(--color-gray-50) 0%, var(--color-white) 100%);
+            text-align: center;
+        }
+        .hero h1 { font-size: 48px; font-weight: 700; color: var(--color-black); margin-bottom: 16px; line-height: 1.2; }
+        .hero p { font-size: 18px; color: var(--color-gray-500); max-width: 640px; margin: 0 auto; }
+
+        /* ===== STORY ===== */
+        .story { padding: 80px 0; }
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .story-text h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-black);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        .story-text p {
+            font-size: 16px;
+            color: var(--color-gray-500);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .story-image {
+            background: var(--color-gray-50);
+            border-radius: 20px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .story-image svg {
+            width: 120px;
+            height: 120px;
+            color: var(--color-green-400);
+            opacity: 0.5;
+        }
+
+        /* ===== VALUES ===== */
+        .values { padding: 80px 0; background: var(--color-gray-50); }
+        .values h2 { font-size: 32px; font-weight: 700; color: var(--color-black); text-align: center; margin-bottom: 48px; }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .value-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            padding: 40px 32px;
+            text-align: center;
+        }
+        .value-card .icon {
+            width: 64px;
+            height: 64px;
+            background: var(--color-gray-50);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .value-card .icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--color-green-500);
+        }
+        .value-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+        .value-card p {
+            font-size: 14px;
+            color: var(--color-gray-500);
+            line-height: 1.7;
+        }
+
+        /* ===== STATS ===== */
+        .stats { padding: 80px 0; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--color-green-500);
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            font-size: 15px;
+            color: var(--color-gray-500);
+        }
+
+        /* ===== TEAM ===== */
+        .team { padding: 80px 0; background: var(--color-gray-50); }
+        .team h2 { font-size: 32px; font-weight: 700; color: var(--color-black); text-align: center; margin-bottom: 16px; }
+        .team .subtitle { font-size: 16px; color: var(--color-gray-500); text-align: center; margin-bottom: 48px; }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .team-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            padding: 32px 20px;
+            text-align: center;
+        }
+        .team-card .avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--color-gray-50);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-green-500);
+        }
+        .team-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 4px;
+        }
+        .team-card .role {
+            font-size: 13px;
+            color: var(--color-gray-400);
+        }
+
+        /* ===== EQUIPMENT ===== */
+        .equipment { padding: 80px 0; }
+        .equipment h2 { font-size: 32px; font-weight: 700; color: var(--color-black); text-align: center; margin-bottom: 16px; }
+        .equipment .subtitle { font-size: 16px; color: var(--color-gray-500); text-align: center; margin-bottom: 48px; }
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .equipment-card {
+            background: var(--color-gray-50);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        .equipment-card .icon {
+            width: 56px;
+            height: 56px;
+            background: var(--color-white);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .equipment-card .icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--color-green-500);
+        }
+        .equipment-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 6px;
+        }
+        .equipment-card p {
+            font-size: 13px;
+            color: var(--color-gray-400);
+        }
+
+        /* ===== CERTIFICATES ===== */
+        .certificates { padding: 80px 0; background: var(--color-gray-50); }
+        .certificates h2 { font-size: 32px; font-weight: 700; color: var(--color-black); text-align: center; margin-bottom: 48px; }
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .cert-card {
+            background: var(--color-white);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        .cert-card .icon {
+            width: 64px;
+            height: 64px;
+            background: var(--color-gray-50);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .cert-card .icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--color-green-500);
+        }
+        .cert-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 6px;
+        }
+        .cert-card p {
+            font-size: 13px;
+            color: var(--color-gray-400);
+            line-height: 1.6;
+        }
+
+        /* ===== CTA BANNER ===== */
+        .cta-banner { padding: 80px 0; }
+        .cta-inner {
+            background: var(--color-green-500);
+            border-radius: 24px;
+            padding: 64px 48px;
+            text-align: center;
+            color: var(--color-white);
+        }
+        .cta-inner h2 { font-size: 36px; font-weight: 700; margin-bottom: 16px; }
+        .cta-inner p { font-size: 18px; opacity: 0.9; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+        .cta-inner .cta-btn {
+            display: inline-block; padding: 16px 40px; background: var(--color-white);
+            color: var(--color-green-600); font-size: 16px; font-weight: 700;
+            border-radius: 12px; text-decoration: none; transition: all 0.2s;
+        }
+        .cta-inner .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+
+        /* ===== FOOTER ===== */
+        .footer { background: var(--color-black); color: var(--color-white); padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+        .footer-brand .logo { color: var(--color-white); font-size: 28px; display: inline-block; margin-bottom: 16px; }
+        .footer-brand p { font-size: 14px; color: var(--color-gray-400); line-height: 1.7; max-width: 280px; }
+        .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+        .footer-social a {
+            width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.2s;
+        }
+        .footer-social a:hover { background: var(--color-green-500); }
+        .footer-social svg { width: 20px; height: 20px; fill: var(--color-white); }
+        .footer-col h4 { font-size: 14px; font-weight: 600; color: var(--color-white); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .footer-col a { display: block; font-size: 14px; color: var(--color-gray-400); text-decoration: none; margin-bottom: 12px; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--color-green-400); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .footer-bottom p { font-size: 13px; color: var(--color-gray-500); }
+
+        /* ===== POPUP ===== */
+        .popup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 2000; display: none; align-items: center; justify-content: center; }
+        .popup-overlay.active { display: flex; }
+        .popup { background: var(--color-white); border-radius: 20px; padding: 48px; max-width: 480px; width: 90%; position: relative; text-align: center; }
+        .popup-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: none; background: var(--color-gray-100); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .popup-close:hover { background: var(--color-gray-200); }
+        .popup h2 { font-size: 24px; font-weight: 700; color: var(--color-black); margin-bottom: 8px; }
+        .popup p { font-size: 14px; color: var(--color-gray-500); margin-bottom: 24px; }
+        .popup-form { display: flex; flex-direction: column; gap: 12px; }
+        .popup-form input { padding: 14px 16px; border: 1px solid var(--color-gray-200); border-radius: 10px; font-size: 16px; font-family: inherit; transition: border-color 0.2s; }
+        .popup-form input:focus { outline: none; border-color: var(--color-green-500); }
+        .popup-form button { padding: 14px; background: var(--color-green-500); color: var(--color-white); border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .popup-form button:hover { background: var(--color-green-600); }
+        .popup-success { display: none; }
+        .popup-success.active { display: block; }
+        .popup-success svg { width: 64px; height: 64px; color: var(--color-green-500); margin-bottom: 16px; }
+        .popup-success h3 { font-size: 20px; font-weight: 600; color: var(--color-black); margin-bottom: 8px; }
+
+        /* ===== STICKY CTA ===== */
+        .sticky-cta { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 900; display: none; }
+        .sticky-cta a {
+            display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px;
+            background: var(--color-green-500); color: var(--color-white); font-size: 16px;
+            font-weight: 600; border-radius: 100px; text-decoration: none;
+            box-shadow: 0 4px 20px rgba(16,185,129,0.4); transition: background 0.2s;
+        }
+        .sticky-cta a:hover { background: var(--color-green-600); }
+
+        /* ===== CHAT WIDGET ===== */
+        .chat-widget { position: fixed; bottom: 96px; right: 24px; z-index: 1500; }
+        .chat-toggle {
+            width: 56px; height: 56px; background: var(--color-green-500); border-radius: 50%;
+            border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(16,185,129,0.4); transition: transform 0.2s; position: relative;
+        }
+        .chat-toggle:hover { transform: scale(1.05); }
+        .chat-toggle svg { width: 24px; height: 24px; fill: var(--color-white); }
+        .chat-toggle.nock { animation: knock 0.5s ease; }
+        @keyframes knock { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        .chat-unread {
+            position: absolute; top: -4px; right: -4px; width: 20px; height: 20px;
+            background: #EF4444; border-radius: 50%; border: 2px solid var(--color-white);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 700; color: var(--color-white);
+        }
+        .chat-window {
+            position: absolute; bottom: 72px; right: 0; width: 380px; height: 520px;
+            background: var(--color-white); border-radius: 16px; box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+            display: none; flex-direction: column; overflow: hidden;
+        }
+        .chat-window.active { display: flex; }
+        .chat-header { padding: 16px 20px; background: var(--color-green-500); color: var(--color-white); }
+        .chat-header h4 { font-size: 16px; font-weight: 600; }
+        .chat-header p { font-size: 12px; opacity: 0.9; }
+        .chat-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+        .chat-message { display: flex; flex-direction: column; }
+        .chat-message.user { align-items: flex-end; }
+        .chat-message.bot { align-items: flex-start; }
+        .chat-bubble { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.5; }
+        .chat-message.user .chat-bubble { background: var(--color-green-500); color: var(--color-white); border-bottom-right-radius: 4px; }
+        .chat-message.bot .chat-bubble { background: var(--color-gray-100); color: var(--color-gray-800); border-bottom-left-radius: 4px; }
+        .chat-time { font-size: 11px; color: var(--color-gray-400); margin-top: 4px; }
+        .chat-quick-replies { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .chat-quick-btn {
+            padding: 8px 16px; background: var(--color-white); border: 1px solid var(--color-green-500);
+            border-radius: 100px; font-size: 13px; font-weight: 500; color: var(--color-green-600);
+            cursor: pointer; transition: all 0.2s; font-family: inherit;
+        }
+        .chat-quick-btn:hover { background: var(--color-green-500); color: var(--color-white); }
+        .chat-input-area { padding: 12px 16px; border-top: 1px solid var(--color-gray-100); display: flex; gap: 8px; }
+        .chat-input-area.chat-input-hidden { display: none; }
+        .chat-input-area input { flex: 1; padding: 10px 14px; border: 1px solid var(--color-gray-200); border-radius: 100px; font-size: 14px; font-family: inherit; }
+        .chat-input-area input:focus { outline: none; border-color: var(--color-green-500); }
+        .chat-input-area button { width: 40px; height: 40px; background: var(--color-green-500); border: none; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .chat-input-area button:hover { background: var(--color-green-600); }
+        .chat-input-area button svg { width: 18px; height: 18px; fill: var(--color-white); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .burger { display: flex; }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 16px; }
+            .story-grid { grid-template-columns: 1fr; gap: 40px; }
+            .story-image { height: 280px; }
+            .values-grid { grid-template-columns: 1fr; gap: 16px; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+            .stat-number { font-size: 36px; }
+            .team-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+            .equipment-grid { grid-template-columns: 1fr; gap: 16px; }
+            .cert-grid { grid-template-columns: 1fr; gap: 16px; }
+            .cta-inner { padding: 48px 24px; }
+            .cta-inner h2 { font-size: 28px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+            .chat-window { width: 100%; height: 100%; border-radius: 0; position: fixed; top: 0; left: 0; bottom: 0; right: 0; }
+            .popup { padding: 32px 24px; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 28px; }
+            .team-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Clean<span>Me</span></a>
+            <nav class="nav">
+                <a href="uslugi.html">Услуги</a>
+                <a href="tseny.html">Цены</a>
+                <a href="kak-rabotaet.html">Как работает</a>
+                <a href="o-nas.html" class="active">О нас</a>
+                <a href="kontakty.html">Контакты</a>
+            </nav>
+            <a href="tel:+74951234567" class="header-phone">+7 (495) 123-45-67</a>
+            <a href="lichnyy-kabinet.html" class="header-cta">Личный кабинет</a>
+            <div class="burger" onclick="this.classList.toggle('active')">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h1>О компании CleanMe</h1>
+            <p>Мы делаем профессиональную чистку простой и доступной. Забираем, чистим, доставляем — вы получаете вещь как новую.</p>
+        </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-text">
+                    <h2>Мы начали с одной куртки</h2>
+                    <p>В 2022 году основатель CleanMe столкнулся с проблемой — найти химчистку, которая честно работает, берёт адекватные деньги и не портит вещи. Все варианты были либо дорогими, либо сомнительными.</p>
+                    <p>Тогда и родилась идея: создать сервис, где каждый может почистить любую вещь — быстро, качественно и без лишних вопросов. Мы начинали с одного пункта приёма и одного курьера.</p>
+                    <p>Сегодня CleanMe — это команда из 15 человек, которые ежедневно чистят одежду, обувь, мебель и текстиль для более чем 200 клиентов в неделю.</p>
+                </div>
+                <div class="story-image">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="values">
+        <div class="container">
+            <h2>Наши ценности</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <h3>Честность</h3>
+                    <p>Цена фиксируется при заказе. Никаких доплат, скрытых платежей или «а вот за это ещё 500».</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h3>Пунктуальность</h3>
+                    <p>97% заказов готовы вовремя. Если опоздаем — скидка 20% на следующий заказ. Мы ценим ваше время.</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <h3>Забота</h3>
+                    <p>Каждая вещь проверяется вручную. Мы не просто чистим — мы восстанавливаем вашу вещь.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">3+</div>
+                    <div class="stat-label">года работы</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15 000+</div>
+                    <div class="stat-label">заказов выполнено</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9</div>
+                    <div class="stat-label">средний рейтинг</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">человек в команде</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team">
+        <div class="container">
+            <h2>Наша команда</h2>
+            <p class="subtitle">Люди, которые делают CleanMe лучше каждый день</p>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="avatar">АМ</div>
+                    <h4>Алексей М.</h4>
+                    <p class="role">Основатель, CEO</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">ИС</div>
+                    <h4>Ирина С.</h4>
+                    <p class="role">Руководитель операций</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">ДК</div>
+                    <h4>Дмитрий К.</h4>
+                    <p class="role">Технолог, 12 лет опыта</p>
+                </div>
+                <div class="team-card">
+                    <div class="avatar">АЛ</div>
+                    <h4>Алина Л.</h4>
+                    <p class="role">Менеджер, клиентский сервис</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUIPMENT -->
+    <section class="equipment">
+        <div class="container">
+            <h2>Наше оборудование</h2>
+            <p class="subtitle">Профессиональная техника для идеального результата</p>
+            <div class="equipment-grid">
+                <div class="equipment-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg>
+                    </div>
+                    <h4>Classik</h4>
+                    <p>Экстракционная чистка мебели и ковров</p>
+                </div>
+                <div class="equipment-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                    </div>
+                    <h4>Krex</h4>
+                    <p>Сухая чистка衣物 и обуви</p>
+                </div>
+                <div class="equipment-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                    </div>
+                    <h4>Pony</h4>
+                    <p>Профессиональная прачечная машина</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section class="certificates">
+        <div class="container">
+            <h2>Сертификаты и лицензии</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5l9-13h-6l2-5-9 13h6z"/></svg>
+                    </div>
+                    <h4>ISO 9001:2015</h4>
+                    <p>Сертификация системы менеджмента качества</p>
+                </div>
+                <div class="cert-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h4>Страхование</h4>
+                    <p>Полная страховая защита ваших вещей на время чистки</p>
+                </div>
+                <div class="cert-card">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <h4>Допуск СРО</h4>
+                    <p>Членство в саморегулируемой организации</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-inner">
+                <h2>Станьте нашим клиентом</h2>
+                <p>Попробуйте خدمات CleanMe и убедитесь в качестве</p>
+                <a href="tel:+74951234567" class="cta-btn">+7 (495) 123-45-67</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Clean<span>Me</span></a>
+                    <p>Профессиональная химчистка с доставкой по Москве. Забираем, чистим, доставляем.</p>
+                    <div class="footer-social">
+                        <a href="tel:+74951234567" aria-label="Телефон">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </a>
+                        <a href="mailto:info@cleanme.ru" aria-label="Почта">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Макс">
+                            <svg viewBox="0 0 35 35"><path d="M16.8395 0.0245314C6.44653 0.567588 -0.413947 8.71853 0.0194105 18.9969C0.208722 23.4958 2.01737 27.367 2.44575 31.6368C2.55545 32.7428 2.23653 34.108 3.51196 34.5913C5.08142 35.1841 7.48786 34.1877 8.80309 33.276C9.25149 32.9721 9.67998 32.6183 10.0089 32.1799C11.369 33.0817 12.6593 33.9536 14.2786 34.3422C21.4082 36.0511 29.2203 32.14 32.6929 25.8574C39.2197 14.0546 30.3961 -0.682958 16.8395 0.0245314ZM12.8039 24.6567C12.2409 25.0952 11.6978 25.693 11.0751 26.0367C10.1733 26.5201 9.89418 26.0168 9.55547 25.2197C8.48926 22.6838 8.35966 18.3642 8.98245 15.7086C9.81954 12.0965 12.6145 8.91779 16.4559 8.57909C20.342 8.2353 23.9491 10.2083 25.5782 13.7706C29.1855 21.6973 19.9534 29.5243 12.8039 24.6617V24.6567Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Услуги</h4>
+                    <a href="uslugi.html">Одежда</a>
+                    <a href="uslugi.html">Обувь</a>
+                    <a href="uslugi.html">Мебель</a>
+                    <a href="uslugi.html">Текстиль</a>
+                    <a href="uslugi.html">Аксессуары</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Компания</h4>
+                    <a href="o-nas.html">О нас</a>
+                    <a href="kak-rabotaet.html">Как работает</a>
+                    <a href="tseny.html">Цены</a>
+                    <a href="kontakty.html">Контакты</a>
+                    <a href="lichnyy-kabinet.html">Личный кабинет</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                    <a href="#">ул. Арбат, д. 24, стр. 1</a>
+                    <a href="#">Ежедневно 9:00–20:00</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CleanMe. Все права защищены.</p>
+                <p>Не является публичной офертой</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- POPUP -->
+    <div class="popup-overlay" id="popup" onclick="if(event.target===this)closePopup()">
+        <div class="popup">
+            <button class="popup-close" onclick="closePopup()">✕</button>
+            <div id="popup-form">
+                <h2>Заказать звонок</h2>
+                <p>Оставьте номер — перезвоним за 5 минут</p>
+                <div class="popup-form">
+                    <input type="text" placeholder="Ваше имя">
+                    <input type="tel" placeholder="+7 (___) ___-__-__">
+                    <button onclick="showSuccess()">Перезвоните мне</button>
+                </div>
+            </div>
+            <div class="popup-success" id="popup-success">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <h3>Спасибо!</h3>
+                <p>Перезвоним в ближайшее время</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- STICKY CTA -->
+    <div class="sticky-cta">
+        <a href="#" onclick="openPopup(); return false;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Заказать звонок
+        </a>
+    </div>
+
+    <!-- CHAT WIDGET -->
+    <div class="chat-widget">
+        <button class="chat-toggle" id="chat-toggle" onclick="toggleChat()">
+            <svg class="chat-icon-open" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <svg class="chat-icon-close" viewBox="0 0 24 24" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span class="chat-unread">1</span>
+        </button>
+        <div class="chat-window" id="chat-window">
+            <div class="chat-header"><h4>Чат с менеджером</h4><p>Онлайн</p></div>
+            <div class="chat-messages" id="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Введите сообщение..." onkeypress="if(event.key==='Enter')sendMessage()">
+                <button onclick="sendMessage()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPopup() { document.getElementById('popup').classList.add('active'); document.getElementById('popup-form').style.display = 'block'; document.getElementById('popup-success').classList.remove('active'); }
+        function closePopup() { document.getElementById('popup').classList.remove('active'); }
+        function showSuccess() { document.getElementById('popup-form').style.display = 'none'; document.getElementById('popup-success').classList.add('active'); }
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closePopup(); });
+        window.addEventListener('scroll', function() { var s = document.querySelector('.sticky-cta'); if (s) s.style.display = window.scrollY > 600 ? 'block' : 'none'; });
+
+        // Chat Widget
+        let chatOpen = false;
+        let botStep = 0;
+        let userOrder = { category: '', item: '', delivery: '', address: '', phone: '' };
+
+        const prices = {
+            'Куртка / пальто': 'от 3 500 ₽',
+            'Платье / костюм': 'от 4 200 ₽',
+            'Пуховик': 'от 4 500 ₽',
+            'Детская одежда': 'от 2 000 ₽',
+            'Кроссовки': 'от 2 800 ₽',
+            'Туфли / сапоги': 'от 3 000 ₽',
+            'Ботинки': 'от 2 500 ₽',
+            'Диван': 'от 6 500 ₽',
+            'Кресло': 'от 4 500 ₽',
+            'Матрас': 'от 5 500 ₽',
+            'Шторы': 'от 3 200 ₽',
+            'Одеяло': 'от 2 800 ₽',
+            'Ковёр': 'от 5 000 ₽',
+            'Одежда': 'от 2 000 ₽',
+            'Обувь': 'от 2 500 ₽',
+            'Мебель': 'от 4 500 ₽',
+            'Текстиль': 'от 2 800 ₽'
+        };
+
+        function toggleChat() {
+            chatOpen = !chatOpen;
+            document.getElementById('chat-window').classList.toggle('active', chatOpen);
+            document.getElementById('chat-icon-open').style.display = chatOpen ? 'none' : 'block';
+            document.getElementById('chat-icon-close').style.display = chatOpen ? 'block' : 'none';
+            document.getElementById('chat-unread').style.display = chatOpen ? 'none' : 'flex';
+            if (chatOpen && botStep === 0) {
+                startBot();
+            }
+        }
+
+        function addBotMessage(text, buttons) {
+            const messages = document.getElementById('chat-messages');
+            const inputArea = document.querySelector('.chat-input-area');
+            
+            if (buttons && buttons.length > 0) {
+                inputArea.classList.add('chat-input-hidden');
+            }
+            
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'chat-message bot';
+                botMsg.innerHTML = '<div class="chat-bubble">' + text + '</div><div class="chat-time">сейчас</div>';
+                messages.appendChild(botMsg);
+                messages.scrollTop = messages.scrollHeight;
+                
+                if (buttons && buttons.length > 0) {
+                    const quickReplies = document.createElement('div');
+                    quickReplies.className = 'chat-quick-replies';
+                    buttons.forEach(btn => {
+                        const button = document.createElement('button');
+                        button.className = 'chat-quick-btn';
+                        button.textContent = btn.label;
+                        button.onclick = () => {
+                            quickReplies.remove();
+                            inputArea.classList.remove('chat-input-hidden');
+                            addUserMessage(btn.label);
+                            if (btn.action) btn.action();
+                        };
+                        quickReplies.appendChild(button);
+                    });
+                    messages.appendChild(quickReplies);
+                    messages.scrollTop = messages.scrollHeight;
+                }
+            }, 600);
+        }
+
+        function addUserMessage(text) {
+            const messages = document.getElementById('chat-messages');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-message user';
+            userMsg.innerHTML = '<div class="chat-bubble">' + text + '</div><div class="chat-time">сейчас</div>';
+            messages.appendChild(userMsg);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function startBot() {
+            botStep = 1;
+            addBotMessage('Здравствуйте! Меня зовут Алина, я менеджер CleanMe. Помогу рассчитать стоимость и оформить заказ. Что нужно почистить?', [
+                { label: 'Одежда', action: () => selectCategory('Одежда') },
+                { label: 'Обувь', action: () => selectCategory('Обувь') },
+                { label: 'Мебель', action: () => selectCategory('Мебель') },
+                { label: 'Текстиль', action: () => selectCategory('Текстиль') }
+            ]);
+        }
+
+        function selectCategory(cat) {
+            userOrder.category = cat;
+            botStep = 2;
+            
+            const items = {
+                'Одежда': [
+                    { label: 'Куртка / пальто', action: () => selectItem('Куртка / пальто') },
+                    { label: 'Платье / костюм', action: () => selectItem('Платье / костюм') },
+                    { label: 'Пуховик', action: () => selectItem('Пуховик') },
+                    { label: 'Детская одежда', action: () => selectItem('Детская одежда') }
+                ],
+                'Обувь': [
+                    { label: 'Кроссовки', action: () => selectItem('Кроссовки') },
+                    { label: 'Туфли / сапоги', action: () => selectItem('Туфли / сапоги') },
+                    { label: 'Ботинки', action: () => selectItem('Ботинки') }
+                ],
+                'Мебель': [
+                    { label: 'Диван', action: () => selectItem('Диван') },
+                    { label: 'Кресло', action: () => selectItem('Кресло') },
+                    { label: 'Матрас', action: () => selectItem('Матрас') }
+                ],
+                'Текстиль': [
+                    { label: 'Шторы', action: () => selectItem('Шторы') },
+                    { label: 'Одеяло', action: () => selectItem('Одеяло') },
+                    { label: 'Ковёр', action: () => selectItem('Ковёр') }
+                ]
+            };
+
+            addBotMessage('Какая ' + cat.toLowerCase() + '?', items[cat]);
+        }
+
+        function selectItem(item) {
+            userOrder.item = item;
+            botStep = 3;
+            addBotMessage(item + ' — это популярная услуга! Чем могу помочь?', [
+                { label: 'Вызвать курьера', action: () => courierFlow() },
+                { label: 'Узнать стоимость', action: () => priceFlow(item) }
+            ]);
+        }
+
+        function priceFlow(item) {
+            const price = prices[item] || 'от 2 500 ₽';
+            addBotMessage('Примерная стоимость чистки — ' + price + '. Итоговая цена зависит от степени загрязнения и материала. Менеджер назовёт точную сумму после осмотра.', [
+                { label: 'Вызвать курьера', action: () => courierFlow() },
+                { label: 'Спасибо, пока', action: () => addBotMessage('Хорошо! Если понадобится помощь — пишите. Хорошего дня!') }
+            ]);
+        }
+
+        function courierFlow() {
+            botStep = 4;
+            addBotMessage('Укажите адрес забора:');
+            document.getElementById('chat-input').placeholder = 'Введите адрес...';
+            window.waitingFor = 'address';
+        }
+
+        function askPhone() {
+            botStep = 5;
+            addBotMessage('Оставьте номер телефона — перезвоним через 5 минут для подтверждения и точного расчёта цены.');
+            document.getElementById('chat-input').placeholder = '+7 (___) ___-__-__';
+            window.waitingFor = 'phone';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addUserMessage(text);
+            input.value = '';
+
+            if (window.waitingFor === 'address') {
+                userOrder.address = text;
+                window.waitingFor = null;
+                addBotMessage('Адрес принят: ' + text + '. Оставьте номер телефона — перезвоним для подтверждения.');
+                document.getElementById('chat-input').placeholder = '+7 (___) ___-__-__';
+                window.waitingFor = 'phone';
+            } else if (window.waitingFor === 'phone') {
+                userOrder.phone = text;
+                window.waitingFor = null;
+                addBotMessage('Спасибо! Номер ' + text + ' принят. Перезвоним в ближайшее время для подтверждения заказа. Хорошего дня!');
+                console.log('Lead saved:', userOrder);
+            } else {
+                addBotMessage('Спасибо за сообщение! Чем могу помочь?', [
+                    { label: 'Одежда', action: () => selectCategory('Одежда') },
+                    { label: 'Обувь', action: () => selectCategory('Обувь') },
+                    { label: 'Узнать стоимость', action: () => addBotMessage('Уточните, что нужно почистить — я назову примерную цену.') }
+                ]);
+            }
+        }
+
+        // Chat knock animation + sound
+        function knockChat() {
+            if (chatOpen) return;
+            const toggle = document.getElementById('chat-toggle');
+            toggle.classList.add('nock');
+            
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start(audioCtx.currentTime);
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            } catch(e) {}
+            
+            setTimeout(() => toggle.classList.remove('nock'), 500);
+        }
+        setInterval(knockChat, 10000);
+        setTimeout(knockChat, 4000);
+    </script>
+</body>
+</html>

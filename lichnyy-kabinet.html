@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanMe — Личный кабинет</title>
+    <meta name="description" content="Вход в личный кабинет CleanMe. Управляйте заказами и отслеживайте статус чистки.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --color-white: #FFFFFF;
+            --color-black: #000000;
+            --color-gray-50: #F9FAFB;
+            --color-gray-100: #F3F4F6;
+            --color-gray-200: #E5E7EB;
+            --color-gray-300: #D1D5DB;
+            --color-gray-400: #9CA3AF;
+            --color-gray-500: #6B7280;
+            --color-gray-600: #4B5563;
+            --color-gray-700: #374151;
+            --color-gray-800: #1F2937;
+            --color-gray-900: #111827;
+            --color-green-400: #34D399;
+            --color-green-500: #10B981;
+            --color-green-600: #059669;
+            --color-green-700: #047857;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-family);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-gray-600);
+            background-color: var(--color-gray-50);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-gray-100);
+        }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { font-size: 24px; font-weight: 700; color: var(--color-black); text-decoration: none; }
+        .logo span { color: var(--color-green-500); }
+        .nav { display: flex; align-items: center; gap: 32px; }
+        .nav a { font-size: 14px; font-weight: 500; color: var(--color-gray-600); text-decoration: none; transition: color 0.2s; }
+        .nav a:hover, .nav a.active { color: var(--color-black); }
+        .header-phone { font-size: 14px; font-weight: 600; color: var(--color-black); text-decoration: none; }
+        .header-cta {
+            display: inline-flex; align-items: center; padding: 10px 20px;
+            background: var(--color-green-500); color: var(--color-white);
+            font-size: 14px; font-weight: 600; border-radius: 10px;
+            text-decoration: none; transition: background 0.2s;
+        }
+        .header-cta:hover { background: var(--color-green-600); }
+        .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+        .burger span { width: 24px; height: 2px; background: var(--color-black); transition: all 0.3s; }
+
+        /* ===== AUTH SECTION ===== */
+        .auth-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 24px 80px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .auth-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .auth-header p {
+            font-size: 16px;
+            color: var(--color-gray-500);
+        }
+
+        .auth-tabs {
+            display: flex;
+            background: var(--color-gray-100);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 32px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-gray-500);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .auth-tab.active {
+            background: var(--color-white);
+            color: var(--color-black);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-gray-700);
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--color-gray-200);
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+            background: var(--color-white);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--color-green-500);
+        }
+
+        .form-group input::placeholder {
+            color: var(--color-gray-400);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--color-green-500);
+            color: var(--color-white);
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-family: inherit;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: var(--color-green-600);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .form-footer a {
+            color: var(--color-green-600);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .form-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .form-divider::before,
+        .form-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--color-gray-200);
+        }
+
+        .form-divider span {
+            font-size: 13px;
+            color: var(--color-gray-400);
+        }
+
+        .social-login {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            border: 1px solid var(--color-gray-200);
+            background: var(--color-white);
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-gray-700);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .social-btn:hover {
+            border-color: var(--color-gray-300);
+            background: var(--color-gray-50);
+        }
+
+        .social-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--color-gray-900);
+            color: var(--color-white);
+            padding: 64px 0 32px;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-white);
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand .logo span { color: var(--color-green-400); }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--color-gray-400);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .footer-social a:hover {
+            background: var(--color-green-500);
+        }
+
+        .footer-social svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--color-white);
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-white);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: var(--color-gray-400);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-white);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 13px;
+            color: var(--color-gray-500);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .header-phone { display: none; }
+            .burger { display: flex; }
+
+            .auth-section { padding: 100px 16px 60px; }
+
+            .auth-header h1 { font-size: 28px; }
+
+            .form-row { grid-template-columns: 1fr; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-header h1 { font-size: 24px; }
+
+            .social-login { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">Clean<span>Me</span></a>
+                <nav class="nav">
+                    <a href="uslugi.html">Услуги</a>
+                    <a href="tseny.html">Цены</a>
+                    <a href="kak-rabotaet.html">Как работает</a>
+                    <a href="o-nas.html">О нас</a>
+                    <a href="kontakty.html">Контакты</a>
+                </nav>
+                <a href="tel:+74951234567" class="header-phone">+7 (495) 123-45-67</a>
+                <a href="dashboard.html" class="header-cta">Личный кабинет</a>
+                <div class="burger" onclick="document.querySelector('.nav').classList.toggle('show')">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- AUTH -->
+    <section class="auth-section">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1>Личный кабинет</h1>
+                <p>Войдите, чтобы управлять заказами</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchTab('login')">Вход</button>
+                <button class="auth-tab" onclick="switchTab('register')">Регистрация</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form class="auth-form active" id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-email">Телефон или email</label>
+                    <input type="text" id="login-email" placeholder="+7 (___) ___-__-__ или email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль</label>
+                    <input type="password" id="login-password" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="submit-btn">Войти</button>
+                <div class="form-footer">
+                    <a href="#">Забыли пароль?</a>
+                </div>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form class="auth-form" id="register-form" onsubmit="handleRegister(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reg-name">Имя</label>
+                        <input type="text" id="reg-name" placeholder="Имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-phone">Телефон</label>
+                        <input type="tel" id="reg-phone" placeholder="+7 (___) ___-__-__" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Пароль</label>
+                    <input type="password" id="reg-password" placeholder="Минимум 6 символов" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password-confirm">Повторите пароль</label>
+                    <input type="password" id="reg-password-confirm" placeholder="Повторите пароль" required>
+                </div>
+                <button type="submit" class="submit-btn">Зарегистрироваться</button>
+                <div class="form-footer">
+                    <a href="#" onclick="switchTab('login'); return false;">Уже есть аккаунт? Войти</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Clean<span>Me</span></a>
+                    <p>Профессиональная химчистка с доставкой по Москве. Забираем, чистим, доставляем.</p>
+                    <div class="footer-social">
+                        <a href="tel:+74951234567" aria-label="Телефон">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </a>
+                        <a href="mailto:info@cleanme.ru" aria-label="Почта">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Макс">
+                            <svg viewBox="0 0 35 35"><path d="M16.8395 0.0245314C6.44653 0.567588 -0.413947 8.71853 0.0194105 18.9969C0.208722 23.4958 2.01737 27.367 2.44575 31.6368C2.55545 32.7428 2.23653 34.108 3.51196 34.5913C5.08142 35.1841 7.48786 34.1877 8.80309 33.276C9.25149 32.9721 9.67998 32.6183 10.0089 32.1799C11.369 33.0817 12.6593 33.9536 14.2786 34.3422C21.4082 36.0511 29.2203 32.14 32.6929 25.8574C39.2197 14.0546 30.3961 -0.682958 16.8395 0.0245314ZM12.8039 24.6567C12.2409 25.0952 11.6978 25.693 11.0751 26.0367C10.1733 26.5201 9.89418 26.0168 9.55547 25.2197C8.48926 22.6838 8.35966 18.3642 8.98245 15.7086C9.81954 12.0965 12.6145 8.91779 16.4559 8.57909C20.342 8.2353 23.9491 10.2083 25.5782 13.7706C29.1855 21.6973 19.9534 29.5243 12.8039 24.6617V24.6567Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Услуги</h4>
+                    <a href="uslugi.html">Одежда</a>
+                    <a href="uslugi.html">Обувь</a>
+                    <a href="uslugi.html">Мебель</a>
+                    <a href="uslugi.html">Текстиль</a>
+                    <a href="uslugi.html">Аксессуары</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Компания</h4>
+                    <a href="o-nas.html">О нас</a>
+                    <a href="kak-rabotaet.html">Как работает</a>
+                    <a href="tseny.html">Цены</a>
+                    <a href="kontakty.html">Контакты</a>
+                    <a href="lichnyy-kabinet.html">Личный кабинет</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                    <a href="#">ул. Арбат, д. 24, стр. 1</a>
+                    <a href="#">Ежедневно 9:00–20:00</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CleanMe. Все права защищены.</p>
+                <p>Не является публичной офертой</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+                document.getElementById('login-form').classList.add('active');
+            } else {
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+                document.getElementById('register-form').classList.add('active');
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            window.location.href = 'dashboard.html';
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-password-confirm').value;
+            
+            if (password !== confirm) {
+                alert('Пароли не совпадают');
+                return;
+            }
+            
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+</body>
+</html>

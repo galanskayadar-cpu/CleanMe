@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanMe — История заказов</title>
+    <meta name="description" content="История заказов химчистки CleanMe. Все ваши заказы в одном месте.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --color-white: #FFFFFF;
+            --color-black: #000000;
+            --color-gray-50: #F9FAFB;
+            --color-gray-100: #F3F4F6;
+            --color-gray-200: #E5E7EB;
+            --color-gray-300: #D1D5DB;
+            --color-gray-400: #9CA3AF;
+            --color-gray-500: #6B7280;
+            --color-gray-600: #4B5563;
+            --color-gray-700: #374151;
+            --color-gray-800: #1F2937;
+            --color-gray-900: #111827;
+            --color-green-400: #34D399;
+            --color-green-500: #10B981;
+            --color-green-600: #059669;
+            --color-green-700: #047857;
+            --color-yellow-400: #FBBF24;
+            --color-yellow-500: #F59E0B;
+            --color-blue-500: #3B82F6;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-family);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--color-gray-600);
+            background-color: var(--color-gray-50);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-gray-100);
+        }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+        .logo { font-size: 24px; font-weight: 700; color: var(--color-black); text-decoration: none; }
+        .logo span { color: var(--color-green-500); }
+        .nav { display: flex; align-items: center; gap: 32px; }
+        .nav a { font-size: 14px; font-weight: 500; color: var(--color-gray-600); text-decoration: none; transition: color 0.2s; }
+        .nav a:hover, .nav a.active { color: var(--color-black); }
+        .header-phone { font-size: 14px; font-weight: 600; color: var(--color-black); text-decoration: none; }
+        .header-cta {
+            display: inline-flex; align-items: center; padding: 10px 20px;
+            background: var(--color-green-500); color: var(--color-white);
+            font-size: 14px; font-weight: 600; border-radius: 10px;
+            text-decoration: none; transition: background 0.2s;
+        }
+        .header-cta:hover { background: var(--color-green-600); }
+        .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+        .burger span { width: 24px; height: 2px; background: var(--color-black); transition: all 0.3s; }
+
+        /* ===== DASHBOARD LAYOUT ===== */
+        .dashboard {
+            padding: 104px 0 80px;
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 32px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            background: var(--color-white);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 16px;
+            padding: 8px;
+            position: sticky;
+            top: 96px;
+            height: fit-content;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-gray-600);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .sidebar-menu li a:hover {
+            background: var(--color-gray-50);
+            color: var(--color-black);
+        }
+
+        .sidebar-menu li a.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--color-green-600);
+        }
+
+        .sidebar-menu li a svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--color-gray-200);
+            margin: 8px 16px;
+        }
+
+        .sidebar-menu li a.logout {
+            color: var(--color-gray-400);
+        }
+
+        .sidebar-menu li a.logout:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+        }
+
+        /* ===== HISTORY CONTENT ===== */
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .history-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-black);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-tab {
+            padding: 8px 16px;
+            border: 1px solid var(--color-gray-200);
+            background: var(--color-white);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .filter-tab:hover {
+            border-color: var(--color-green-500);
+            color: var(--color-green-600);
+        }
+
+        .filter-tab.active {
+            background: var(--color-green-500);
+            border-color: var(--color-green-500);
+            color: var(--color-white);
+        }
+
+        /* ===== ORDERS TABLE ===== */
+        .orders-table-container {
+            background: var(--color-white);
+            border: 1px solid var(--color-gray-200);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .orders-table th {
+            padding: 16px 24px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--color-gray-500);
+            background: var(--color-gray-50);
+            border-bottom: 1px solid var(--color-gray-200);
+        }
+
+        .orders-table td {
+            padding: 16px 24px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--color-gray-100);
+            vertical-align: middle;
+        }
+
+        .orders-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .orders-table tbody tr {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .orders-table tbody tr:hover td {
+            background: var(--color-gray-50);
+        }
+
+        .table-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .table-status.new { background: rgba(59, 130, 246, 0.1); color: var(--color-blue-500); }
+        .table-status.processing { background: rgba(245, 158, 11, 0.1); color: var(--color-yellow-500); }
+        .table-status.ready { background: rgba(16, 185, 129, 0.1); color: var(--color-green-500); }
+        .table-status.delivered { background: var(--color-gray-100); color: var(--color-gray-500); }
+        .table-status.cancelled { background: rgba(239, 68, 68, 0.1); color: #EF4444; }
+
+        .table-status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .order-id-link {
+            color: var(--color-green-600);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .order-id-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== PAGINATION ===== */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 24px;
+        }
+
+        .pagination-btn {
+            padding: 8px 12px;
+            border: 1px solid var(--color-gray-200);
+            background: var(--color-white);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .pagination-btn:hover {
+            border-color: var(--color-green-500);
+            color: var(--color-green-600);
+        }
+
+        .pagination-btn.active {
+            background: var(--color-green-500);
+            border-color: var(--color-green-500);
+            color: var(--color-white);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            color: var(--color-gray-300);
+            margin-bottom: 24px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--color-black);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: var(--color-gray-500);
+            margin-bottom: 24px;
+        }
+
+        .empty-state a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--color-green-500);
+            color: var(--color-white);
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+            font-family: inherit;
+        }
+
+        .empty-state a:hover {
+            background: var(--color-green-600);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--color-gray-900);
+            color: var(--color-white);
+            padding: 64px 0 32px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-white);
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand .logo span { color: var(--color-green-400); }
+
+        .footer-brand p {
+            font-size: 14px;
+            color: var(--color-gray-400);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .footer-social a:hover {
+            background: var(--color-green-500);
+        }
+
+        .footer-social svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--color-white);
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-white);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: var(--color-gray-400);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-white);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 13px;
+            color: var(--color-gray-500);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .dashboard-layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; }
+            .sidebar-menu { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+            .sidebar-divider { display: none; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+            .header-phone { display: none; }
+            .burger { display: flex; }
+
+            .dashboard { padding: 100px 0 60px; }
+
+            .history-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .filter-tabs { flex-wrap: wrap; }
+
+            .orders-table-container { overflow-x: auto; }
+            .orders-table { min-width: 700px; }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo">Clean<span>Me</span></a>
+                <nav class="nav">
+                    <a href="uslugi.html">Услуги</a>
+                    <a href="tseny.html">Цены</a>
+                    <a href="kak-rabotaet.html">Как работает</a>
+                    <a href="o-nas.html">О нас</a>
+                    <a href="kontakty.html">Контакты</a>
+                </nav>
+                <a href="tel:+74951234567" class="header-phone">+7 (495) 123-45-67</a>
+                <a href="dashboard.html" class="header-cta">Личный кабинет</a>
+                <div class="burger" onclick="document.querySelector('.nav').classList.toggle('show')">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HISTORY -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-layout">
+                <!-- SIDEBAR -->
+                <aside class="sidebar">
+                    <ul class="sidebar-menu">
+                        <li><a href="dashboard.html">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                            Заказы
+                        </a></li>
+                        <li><a href="novyy-zakaz.html">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                            Новый заказ
+                        </a></li>
+                        <li><a href="istoriya.html" class="active">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            История
+                        </a></li>
+                        <li><a href="profil.html">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Профиль
+                        </a></li>
+                        <div class="sidebar-divider"></div>
+                        <li><a href="index.html" class="logout">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            Выйти
+                        </a></li>
+                    </ul>
+                </aside>
+
+                <!-- MAIN CONTENT -->
+                <main>
+                    <div class="history-header">
+                        <h1>История заказов</h1>
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" onclick="filterOrders('all', this)">Все</button>
+                            <button class="filter-tab" onclick="filterOrders('delivered', this)">Выполнено</button>
+                            <button class="filter-tab" onclick="filterOrders('processing', this)">В работе</button>
+                            <button class="filter-tab" onclick="filterOrders('cancelled', this)">Отменено</button>
+                        </div>
+                    </div>
+
+                    <div class="orders-table-container">
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Номер</th>
+                                    <th>Услуга</th>
+                                    <th>Категория</th>
+                                    <th>Дата</th>
+                                    <th>Сумма</th>
+                                    <th>Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-tbody">
+                                <tr data-status="delivered">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0842</a></td>
+                                    <td>Куртка зимняя</td>
+                                    <td>Одежда</td>
+                                    <td>24 июня 2026</td>
+                                    <td>5 500 ₽</td>
+                                    <td><span class="table-status delivered"><span class="table-status-dot"></span>Выдан</span></td>
+                                </tr>
+                                <tr data-status="delivered">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0839</a></td>
+                                    <td>Диван 3-местный</td>
+                                    <td>Мебель</td>
+                                    <td>22 июня 2026</td>
+                                    <td>8 900 ₽</td>
+                                    <td><span class="table-status delivered"><span class="table-status-dot"></span>Выдан</span></td>
+                                </tr>
+                                <tr data-status="delivered">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0835</a></td>
+                                    <td>Платье вечернее</td>
+                                    <td>Одежда</td>
+                                    <td>20 июня 2026</td>
+                                    <td>4 200 ₽</td>
+                                    <td><span class="table-status delivered"><span class="table-status-dot"></span>Выдан</span></td>
+                                </tr>
+                                <tr data-status="delivered">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0831</a></td>
+                                    <td>Кроссовки</td>
+                                    <td>Обувь</td>
+                                    <td>18 июня 2026</td>
+                                    <td>2 800 ₽</td>
+                                    <td><span class="table-status delivered"><span class="table-status-dot"></span>Выдан</span></td>
+                                </tr>
+                                <tr data-status="delivered">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0828</a></td>
+                                    <td>Шторы (2 шт.)</td>
+                                    <td>Текстиль</td>
+                                    <td>15 июня 2026</td>
+                                    <td>6 400 ₽</td>
+                                    <td><span class="table-status delivered"><span class="table-status-dot"></span>Выдан</span></td>
+                                </tr>
+                                <tr data-status="delivered">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0824</a></td>
+                                    <td>Костюм мужской</td>
+                                    <td>Одежда</td>
+                                    <td>12 июня 2026</td>
+                                    <td>4 200 ₽</td>
+                                    <td><span class="table-status delivered"><span class="table-status-dot"></span>Выдан</span></td>
+                                </tr>
+                                <tr data-status="delivered">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0820</a></td>
+                                    <td>Сумка кожаная</td>
+                                    <td>Аксессуары</td>
+                                    <td>10 июня 2026</td>
+                                    <td>3 500 ₽</td>
+                                    <td><span class="table-status delivered"><span class="table-status-dot"></span>Выдан</span></td>
+                                </tr>
+                                <tr data-status="processing">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0847</a></td>
+                                    <td>Пальто шерстяное</td>
+                                    <td>Одежда</td>
+                                    <td>28 июня 2026</td>
+                                    <td>3 500 ₽</td>
+                                    <td><span class="table-status processing"><span class="table-status-dot"></span>В работе</span></td>
+                                </tr>
+                                <tr data-status="delivered">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0815</a></td>
+                                    <td>Кресло</td>
+                                    <td>Мебель</td>
+                                    <td>8 июня 2026</td>
+                                    <td>4 500 ₽</td>
+                                    <td><span class="table-status delivered"><span class="table-status-dot"></span>Выдан</span></td>
+                                </tr>
+                                <tr data-status="cancelled">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0810</a></td>
+                                    <td>Пиджак</td>
+                                    <td>Одежда</td>
+                                    <td>5 июня 2026</td>
+                                    <td>2 500 ₽</td>
+                                    <td><span class="table-status cancelled"><span class="table-status-dot"></span>Отменён</span></td>
+                                </tr>
+                                <tr data-status="delivered">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0805</a></td>
+                                    <td>Туфли</td>
+                                    <td>Обувь</td>
+                                    <td>3 июня 2026</td>
+                                    <td>2 500 ₽</td>
+                                    <td><span class="table-status delivered"><span class="table-status-dot"></span>Выдан</span></td>
+                                </tr>
+                                <tr data-status="delivered">
+                                    <td><a href="#" class="order-id-link">#CM-2026-0800</a></td>
+                                    <td>Покрывало</td>
+                                    <td>Текстиль</td>
+                                    <td>1 июня 2026</td>
+                                    <td>2 800 ₽</td>
+                                    <td><span class="table-status delivered"><span class="table-status-dot"></span>Выдан</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="pagination">
+                            <button class="pagination-btn" disabled>&laquo; Назад</button>
+                            <button class="pagination-btn active">1</button>
+                            <button class="pagination-btn">2</button>
+                            <button class="pagination-btn">Далее &raquo;</button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">Clean<span>Me</span></a>
+                    <p>Профессиональная химчистка с доставкой по Москве. Забираем, чистим, доставляем.</p>
+                    <div class="footer-social">
+                        <a href="tel:+74951234567" aria-label="Телефон">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </a>
+                        <a href="mailto:info@cleanme.ru" aria-label="Почта">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Макс">
+                            <svg viewBox="0 0 35 35"><path d="M16.8395 0.0245314C6.44653 0.567588 -0.413947 8.71853 0.0194105 18.9969C0.208722 23.4958 2.01737 27.367 2.44575 31.6368C2.55545 32.7428 2.23653 34.108 3.51196 34.5913C5.08142 35.1841 7.48786 34.1877 8.80309 33.276C9.25149 32.9721 9.67998 32.6183 10.0089 32.1799C11.369 33.0817 12.6593 33.9536 14.2786 34.3422C21.4082 36.0511 29.2203 32.14 32.6929 25.8574C39.2197 14.0546 30.3961 -0.682958 16.8395 0.0245314ZM12.8039 24.6567C12.2409 25.0952 11.6978 25.693 11.0751 26.0367C10.1733 26.5201 9.89418 26.0168 9.55547 25.2197C8.48926 22.6838 8.35966 18.3642 8.98245 15.7086C9.81954 12.0965 12.6145 8.91779 16.4559 8.57909C20.342 8.2353 23.9491 10.2083 25.5782 13.7706C29.1855 21.6973 19.9534 29.5243 12.8039 24.6617V24.6567Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Услуги</h4>
+                    <a href="uslugi.html">Одежда</a>
+                    <a href="uslugi.html">Обувь</a>
+                    <a href="uslugi.html">Мебель</a>
+                    <a href="uslugi.html">Текстиль</a>
+                    <a href="uslugi.html">Аксессуары</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Компания</h4>
+                    <a href="o-nas.html">О нас</a>
+                    <a href="kak-rabotaet.html">Как работает</a>
+                    <a href="tseny.html">Цены</a>
+                    <a href="kontakty.html">Контакты</a>
+                    <a href="lichnyy-kabinet.html">Личный кабинет</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                    <a href="#">ул. Арбат, д. 24, стр. 1</a>
+                    <a href="#">Ежедневно 9:00–20:00</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CleanMe. Все права защищены.</p>
+                <p>Не является публичной офертой</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function filterOrders(status, btn) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+
+            const rows = document.querySelectorAll('#orders-tbody tr');
+            rows.forEach(row => {
+                if (status === 'all' || row.dataset.status === status) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
